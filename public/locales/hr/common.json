@@ -20,6 +20,18 @@
         "minutes": "min",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Odjavi se",
+        "loginRequired": "Potrebna je prijava",
+        "loginDescription": "Prijavi se za pregled svoje nadzorne ploče.",
+        "signIn": "Prijavi se",
+        "password": "Lozinka",
+        "loginVia": "Prijavi se putem {{provider}}",
+        "redirecting": "Preusmjeravanje na {{provider}}",
+        "invalidPassword": "Neispravna lozinka. Pokušaj ponovo.",
+        "authenticationError": "Greška autentifikacije",
+        "authenticationErrorDescription": "Autentifikacija je deaktivirana ili pogrešno konfigurirana."
+    },
     "widget": {
         "missing_type": "Nedostajuća vrsta widgeta: {{type}}",
         "api_error": "API greška",
@@ -36,7 +48,9 @@
         "wait": "Pričekaj"
     },
     "search": {
-        "placeholder": "Traži …"
+        "placeholder": "Traži …",
+        "provider": "Tražilica: {{name}}",
+        "select_provider": "Odaberi tražilicu"
     },
     "resources": {
         "cpu": "CPU",
@@ -66,6 +80,20 @@
         "wait": "Pričekaj",
         "empty_data": "Stanje podsustava nepoznato"
     },
+    "unifi_drive": {
+        "healthy": "Zdravo",
+        "degraded": "Degradirano",
+        "no_data": "Nema dostupnih podataka spremišta"
+    },
+    "duplicati": {
+        "jobs": "Poslovi",
+        "stored": "Spremljeno",
+        "lastBackup": "Zadnje pokretanje",
+        "nextRun": "Sljedeće pokretanje",
+        "running": "Pokreće se",
+        "warnings": "Upozorenja",
+        "errors": "Greške"
+    },
     "docker": {
         "rx": "RX",
         "tx": "TX",
@@ -80,7 +108,12 @@
         "unhealthy": "Nefunkcionalno",
         "not_found": "Nepronađeno",
         "exited": "Zatoreno",
-        "partial": "Djelomično"
+        "partial": "Djelomično",
+        "created": "Stvoreno",
+        "paused": "Pauzirano",
+        "restarting": "Ponovno pokretanje",
+        "removing": "Uklanjanje",
+        "dead": "Dead"
     },
     "ping": {
         "error": "Greška",
@@ -106,6 +139,17 @@
         "series": "Serije",
         "episodes": "Epizode",
         "songs": "Pjesme"
+    },
+    "jellyfin": {
+        "playing": "Reprodukcija u tijeku",
+        "transcoding": "Prekodiranje",
+        "bitrate": "Stopa bitova",
+        "no_active": "Nema aktivnih prijenosa",
+        "movies": "Filmovi",
+        "series": "Serije",
+        "episodes": "Epizode",
+        "songs": "Pjesme",
+        "albums": "Albumi"
     },
     "esphome": {
         "offline": "Offline",
@@ -174,6 +218,13 @@
         "no_active": "Nema aktivnih prijenosa",
         "plex_connection_error": "Provjeri Plex vezu"
     },
+    "tracearr": {
+        "no_active": "Nema aktivnih prijenosa",
+        "streams": "Prijenosi",
+        "transcodes": "Prekodiranja",
+        "directplay": "Izravna reprodukcija",
+        "bitrate": "Stopa bitova"
+    },
     "omada": {
         "connectedAp": "Povezani AP-ovi",
         "activeUser": "Aktivni uređaji",
@@ -212,7 +263,18 @@
         "download": "Preuzmi",
         "upload": "Prenesi",
         "leech": "Korištenje tuđeg sadržaja",
-        "seed": "Prenošenje preuzetog sadržaja"
+        "seed": "Prenošenje preuzetog sadržaja",
+        "complete": "Complete"
+    },
+    "qui": {
+        "leech": "Leech",
+        "download": "Preuzmi",
+        "seed": "Seed",
+        "upload": "Prenesi",
+        "total": "Ukupno",
+        "errored": "S greškom",
+        "ratio": "Omjer",
+        "freeSpace": "Slobodno"
     },
     "qnap": {
         "cpuUsage": "Korištenje procesora",
@@ -272,17 +334,13 @@
         "approved": "Odobreno",
         "available": "Dostupno"
     },
-    "jellyseerr": {
-        "pending": "U tijeku",
+    "seerr": {
+        "pending": "Na čekanju",
         "approved": "Odobreno",
         "available": "Dostupno",
-        "issues": "Otvoreni problemi"
-    },
-    "overseerr": {
-        "pending": "U tijeku",
+        "completed": "Dovršeno",
         "processing": "Obrada",
-        "approved": "Odobreno",
-        "available": "Dostupno"
+        "issues": "Otvoreni problemi"
     },
     "netalertx": {
         "total": "Ukupno",
@@ -310,7 +368,10 @@
     "portainer": {
         "running": "Pokrenuto",
         "stopped": "Prekinuto",
-        "total": "Ukupno"
+        "total": "Ukupno",
+        "applications": "Aplikacije",
+        "services": "Usluge",
+        "namespaces": "Imenski prostori"
     },
     "suwayomi": {
         "download": "Preuzeto",
@@ -326,6 +387,16 @@
         "address": "Adresa",
         "expires": "Isteče",
         "never": "Nikada",
+        "user": "Korisnik",
+        "hostname": "Ime računala",
+        "name": "Ime",
+        "client_version": "Verzija klijenta",
+        "os": "OS",
+        "created": "Stvoreno",
+        "authorized": "Autorizirano",
+        "is_external": "Je eksterna",
+        "update_available": "Dostupna je nova verzija",
+        "tags": "Oznake",
         "last_seen": "Zadnje viđeno",
         "now": "Sada",
         "years": "{{number}} god",
@@ -334,7 +405,9 @@
         "hours": "{{number}} h",
         "minutes": "{{number}} min",
         "seconds": "{{number}} s",
-        "ago": "Prije {{value}}"
+        "ago": "Prije {{value}}",
+        "true": "Da",
+        "false": "Ne"
     },
     "technitium": {
         "totalQueries": "Upiti",
@@ -419,7 +492,8 @@
         "version": "Verzija",
         "status": "Stanje",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Kašnjenje"
     },
     "miniflux": {
         "read": "Pročitano",
@@ -428,13 +502,19 @@
     "authentik": {
         "users": "Korisnici",
         "loginsLast24H": "Prijave (24 h)",
-        "failedLoginsLast24H": "Neuspjele prijave (24 h)"
+        "failedLoginsLast24H": "Neuspjele prijave (24 h)",
+        "authorizationsLast24H": "Autorizacije (24h)"
     },
     "proxmox": {
         "mem": "MEM",
         "cpu": "CPU",
         "lxc": "Linux kontejner",
         "vms": "Virtualni uređaji"
+    },
+    "pulse": {
+        "nodes": "Čvorovi",
+        "vms": "VM-ovi",
+        "lxcs": "LXC-ovi"
     },
     "glances": {
         "cpu": "CPU",
@@ -533,7 +613,7 @@
         "up": "Aktivno",
         "pending": "U tijeku",
         "down": "Neaktivno",
-        "ok": "Ok"
+        "ok": "U redu"
     },
     "healthchecks": {
         "new": "Novo",
@@ -601,13 +681,13 @@
         "total": "Ukupno"
     },
     "pangolin": {
-        "orgs": "Orgs",
-        "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
-        "traffic": "Traffic",
-        "in": "In",
-        "out": "Out"
+        "orgs": "Organizacije",
+        "sites": "Web-stranice",
+        "resources": "Resursi",
+        "targets": "Ciljevi",
+        "traffic": "Promet",
+        "in": "Ulaz",
+        "out": "Izlaz"
     },
     "peanut": {
         "battery_charge": "Napunjenost baterije",
@@ -705,6 +785,10 @@
         "uptime": "Vrijeme rada",
         "volumeAvailable": "Dostupno"
     },
+    "dispatcharr": {
+        "channels": "Kanali",
+        "streams": "Prijenosi"
+    },
     "mylar": {
         "series": "Serije",
         "issues": "Problemi",
@@ -720,7 +804,8 @@
         "queue": "Red čekanja",
         "processing": "Obrada",
         "processed": "Obrađeno",
-        "time": "Vrijeme"
+        "time": "Vrijeme",
+        "failed": "Neuspjelo"
     },
     "firefly": {
         "networth": "Neto vrijednost",
@@ -794,10 +879,18 @@
         "series": "Serije"
     },
     "booklore": {
-        "libraries": "Libraries",
-        "books": "Books",
-        "reading": "Reading",
-        "finished": "Finished"
+        "libraries": "Knjižnice",
+        "books": "Knjige",
+        "reading": "Čitanje",
+        "finished": "Završeno"
+    },
+    "bookorbit": {
+        "books": "Knjige",
+        "authors": "Autori",
+        "series": "Serije",
+        "storage": "Spremište",
+        "reading": "Čitanje",
+        "finished": "Završeno"
     },
     "jdownloader": {
         "downloadCount": "Red čekanja",
@@ -898,9 +991,38 @@
         "mails": "Pošta",
         "storage": "Spremište"
     },
+    "maintainerr": {
+        "itemsHandled": "Obrađene stavke",
+        "episodesHandled": "Obrađene epizode",
+        "moviesHandled": "Obrađeni filmovi",
+        "showsHandled": "Obrađene emisije",
+        "seasonsHandled": "Obrađene sezone",
+        "reclaimable": "Reclaimable",
+        "movieReclaimable": "Movie Reclaimable",
+        "showReclaimable": "Show Reclaimable",
+        "totalCapacity": "Ukupni kapacitet"
+    },
+    "netbird": {
+        "online": "Online Peers",
+        "users": "Korisnici",
+        "login_expired": "Prijava je istekla"
+    },
     "netdata": {
         "warnings": "Upozorenja",
         "criticals": "Kritično"
+    },
+    "ntfy": {
+        "title": "Naslov",
+        "priority": "Prioritet",
+        "lastReceived": "Zadnji primitak",
+        "message": "Poruka",
+        "tags": "Oznake",
+        "none": "Ništa",
+        "min": "Min.",
+        "low": "Nisko",
+        "default": "Standardno",
+        "high": "Visoko",
+        "urgent": "Hitno"
     },
     "plantit": {
         "events": "Događaji",
@@ -1023,7 +1145,15 @@
         "cpu": "CPU",
         "memory": "MEM",
         "disk": "Disk",
-        "network": "Mreža"
+        "network": "Mreža",
+        "temp": "Temp",
+        "load": "Load",
+        "gpu": "GPU",
+        "uptime": "Uptime",
+        "services": "Usluge",
+        "updates": "Nove verzije",
+        "battery": "Baterija",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Aplikacije",
@@ -1087,7 +1217,7 @@
         "unhealthy": "Nezdravo",
         "unknown": "Nepoznato",
         "servers": "Serveri",
-        "stacks": "Stacks",
+        "stacks": "Stogovi",
         "containers": "Kontejneri"
     },
     "filebrowser": {
@@ -1136,5 +1266,46 @@
         "songs": "Pjesme",
         "time": "Vrijeme",
         "artists": "Izvođači"
+    },
+    "arcane": {
+        "containers": "Kontejneri",
+        "images": "Slike",
+        "image_updates": "Aktualizirane slike",
+        "images_unused": "Nekorišteno",
+        "environment_required": "ID okruženja se mora navesti"
+    },
+    "dockhand": {
+        "running": "Pokreće se",
+        "stopped": "Zaustavljeno",
+        "cpu": "CPU",
+        "memory": "Memorija",
+        "images": "Slike",
+        "volumes": "Jedinice memorije",
+        "events_today": "Događanja danas",
+        "pending_updates": "Aktualiziranja na čekanju",
+        "stacks": "Stogovi",
+        "paused": "Pauzirano",
+        "total": "Ukupno",
+        "environment_not_found": "Okruženje nije pronađeno"
+    },
+    "sparkyfitness": {
+        "eaten": "Pojedeno",
+        "burned": "Potrošeno",
+        "remaining": "Preostalo",
+        "steps": "Koraci"
+    },
+    "syncthing": {
+        "connected": "Povezano",
+        "synced": "Sinkronizirano",
+        "errors": "Greške",
+        "storage": "Spremište"
+    },
+    "sportarr": {
+        "wanted": "Željeno",
+        "queued": "U redu čekanja",
+        "leagues": "Lige"
+    },
+    "feed": {
+        "noItems": "Nema stavki"
     }
 }

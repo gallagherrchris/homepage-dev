@@ -20,6 +20,18 @@
         "minutes": "m",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Se déconnecter",
+        "loginRequired": "Connexion requise",
+        "loginDescription": "Connectez-vous pour afficher votre tableau de bord.",
+        "signIn": "Se connecter",
+        "password": "Mot de passe",
+        "loginVia": "Se connecter via {{provider}}",
+        "redirecting": "Redirection vers {{provider}}",
+        "invalidPassword": "Mot de passe incorrect. Veuillez réessayer.",
+        "authenticationError": "Erreur d'authentification",
+        "authenticationErrorDescription": "L'authentification est désactivée ou mal configurée."
+    },
     "widget": {
         "missing_type": "Type de widget manquant : {{type}}",
         "api_error": "Erreur API",
@@ -36,7 +48,9 @@
         "wait": "Veuillez patienter"
     },
     "search": {
-        "placeholder": "Recherche…"
+        "placeholder": "Recherche…",
+        "provider": "Moteur de recherche : {{name}}",
+        "select_provider": "Sélectionnez un moteur de recherche"
     },
     "resources": {
         "cpu": "CPU",
@@ -66,6 +80,20 @@
         "wait": "Veuillez patienter",
         "empty_data": "Statut du sous-système inconnu"
     },
+    "unifi_drive": {
+        "healthy": "Sain",
+        "degraded": "Dégradé",
+        "no_data": "Aucune données de stockage disponible"
+    },
+    "duplicati": {
+        "jobs": "Tâches",
+        "stored": "Enregistrées",
+        "lastBackup": "Dernière exécution",
+        "nextRun": "Prochaine exécution",
+        "running": "Démarré",
+        "warnings": "Avertissements",
+        "errors": "Erreurs"
+    },
     "docker": {
         "rx": "Rx",
         "tx": "Tx",
@@ -80,7 +108,12 @@
         "unhealthy": "Mauvaise santé",
         "not_found": "Inconnu",
         "exited": "Arrêté",
-        "partial": "Partiel"
+        "partial": "Partiel",
+        "created": "Créé",
+        "paused": "En pause",
+        "restarting": "Redémarrage",
+        "removing": "Suppression",
+        "dead": "Mort"
     },
     "ping": {
         "error": "Erreur",
@@ -106,6 +139,17 @@
         "series": "Séries",
         "episodes": "Épisodes",
         "songs": "Morceaux"
+    },
+    "jellyfin": {
+        "playing": "En cours",
+        "transcoding": "En cours d'encodage",
+        "bitrate": "Débit",
+        "no_active": "Aucune lecture en cours",
+        "movies": "Films",
+        "series": "Séries",
+        "episodes": "Épisodes",
+        "songs": "Chansons",
+        "albums": "Albums"
     },
     "esphome": {
         "offline": "Hors ligne",
@@ -145,7 +189,7 @@
         "maxDown": "Réception max",
         "maxUp": "Envoi max",
         "down": "Réception",
-        "up": "Envoi",
+        "up": "En ligne",
         "received": "Reçu",
         "sent": "Envoyé",
         "externalIPAddress": "IP externe",
@@ -173,6 +217,13 @@
         "bitrate": "Débit",
         "no_active": "Aucune lecture en cours",
         "plex_connection_error": "Vérifier la connexion à Plex"
+    },
+    "tracearr": {
+        "no_active": "Aucune lecture en cours",
+        "streams": "Lectures",
+        "transcodes": "Transcodages",
+        "directplay": "Lectures directes",
+        "bitrate": "Débit"
     },
     "omada": {
         "connectedAp": "APs connectées",
@@ -212,7 +263,18 @@
         "download": "Réception",
         "upload": "Envoi",
         "leech": "En téléchargement",
-        "seed": "En partage"
+        "seed": "En partage",
+        "complete": "Terminé"
+    },
+    "qui": {
+        "leech": "En téléchargement",
+        "download": "Réception",
+        "seed": "En partage",
+        "upload": "Envoi",
+        "total": "Total",
+        "errored": "Erreur",
+        "ratio": "Ratio",
+        "freeSpace": "Libre"
     },
     "qnap": {
         "cpuUsage": "Utilisation CPU",
@@ -272,17 +334,13 @@
         "approved": "Approuvé",
         "available": "Disponible"
     },
-    "jellyseerr": {
+    "seerr": {
         "pending": "En attente",
-        "approved": "Approuvé",
-        "available": "Disponible",
+        "approved": "Validées",
+        "available": "Disponibles",
+        "completed": "Complété",
+        "processing": "En traitement",
         "issues": "Problèmes non résolus"
-    },
-    "overseerr": {
-        "pending": "En attente",
-        "processing": "En cours de traitement",
-        "approved": "Approuvé",
-        "available": "Disponible"
     },
     "netalertx": {
         "total": "Total",
@@ -310,7 +368,10 @@
     "portainer": {
         "running": "En cours d'exécution",
         "stopped": "Arrêté",
-        "total": "Total"
+        "total": "Total",
+        "applications": "Applications",
+        "services": "Services",
+        "namespaces": "Espaces de noms"
     },
     "suwayomi": {
         "download": "Téléchargé",
@@ -326,6 +387,16 @@
         "address": "Adresse",
         "expires": "Expire",
         "never": "Jamais",
+        "user": "Utilisateur",
+        "hostname": "Nom d'hôte",
+        "name": "Nom",
+        "client_version": "Version client",
+        "os": "OS",
+        "created": "Créé",
+        "authorized": "Autorisée",
+        "is_external": "Externe",
+        "update_available": "Mise à jour disponible",
+        "tags": "Tags",
         "last_seen": "Vu pour la dernière fois",
         "now": "Maintenant",
         "years": "{{number}}a",
@@ -334,7 +405,9 @@
         "hours": "{{number}}h",
         "minutes": "{{number}}m",
         "seconds": "{{number}}s",
-        "ago": "Il y a {{value}}"
+        "ago": "Il y a {{value}}",
+        "true": "Oui",
+        "false": "Non"
     },
     "technitium": {
         "totalQueries": "Requêtes",
@@ -419,7 +492,8 @@
         "version": "Version",
         "status": "Statut",
         "up": "En ligne",
-        "down": "Hors ligne"
+        "down": "Hors ligne",
+        "latency": "Latence"
     },
     "miniflux": {
         "read": "Lu",
@@ -428,13 +502,19 @@
     "authentik": {
         "users": "Utilisateurs",
         "loginsLast24H": "Connexions (24 h)",
-        "failedLoginsLast24H": "Connexions échouées (24 h)"
+        "failedLoginsLast24H": "Connexions échouées (24 h)",
+        "authorizationsLast24H": "Authentifications (24h)"
     },
     "proxmox": {
         "mem": "RAM",
         "cpu": "CPU",
         "lxc": "LXC",
         "vms": "VMs"
+    },
+    "pulse": {
+        "nodes": "Nœuds",
+        "vms": "Machines virtuelles",
+        "lxcs": "LXCs"
     },
     "glances": {
         "cpu": "CPU",
@@ -601,13 +681,13 @@
         "total": "Total"
     },
     "pangolin": {
-        "orgs": "Orgs",
+        "orgs": "Organisations",
         "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
-        "traffic": "Traffic",
-        "in": "In",
-        "out": "Out"
+        "resources": "Ressources",
+        "targets": "Cibles",
+        "traffic": "Trafique",
+        "in": "Entrant",
+        "out": "Sortant"
     },
     "peanut": {
         "battery_charge": "Charge de la batterie",
@@ -685,7 +765,7 @@
     "uptimekuma": {
         "up": "Sites actifs",
         "down": "Sites inactifs",
-        "uptime": "Démarré depuis",
+        "uptime": "Disponibilité",
         "incident": "Incident",
         "m": "m"
     },
@@ -702,8 +782,12 @@
     },
     "diskstation": {
         "days": "Jours",
-        "uptime": "Disponibilité",
+        "uptime": "Démarré depuis",
         "volumeAvailable": "Disponible"
+    },
+    "dispatcharr": {
+        "channels": "Chaînes",
+        "streams": "Lectures"
     },
     "mylar": {
         "series": "Séries",
@@ -720,7 +804,8 @@
         "queue": "File d'attente",
         "processing": "En traitement",
         "processed": "Traité",
-        "time": "Temps"
+        "time": "Temps",
+        "failed": "Échecs"
     },
     "firefly": {
         "networth": "Valeur Nette",
@@ -729,7 +814,7 @@
     "grafana": {
         "dashboards": "Tableau de bord",
         "datasources": "Sources données",
-        "totalalerts": "Total alertes",
+        "totalalerts": "Alertes totales",
         "alertstriggered": "Alertes déclenchées"
     },
     "nextcloud": {
@@ -794,10 +879,18 @@
         "series": "Séries"
     },
     "booklore": {
-        "libraries": "Libraries",
-        "books": "Books",
-        "reading": "Reading",
-        "finished": "Finished"
+        "libraries": "Bibliothèques",
+        "books": "Livres",
+        "reading": "En cours de lecture",
+        "finished": "Terminés"
+    },
+    "bookorbit": {
+        "books": "Livres",
+        "authors": "Auteurs",
+        "series": "Séries",
+        "storage": "Stockage",
+        "reading": "Lecture",
+        "finished": "Terminé"
     },
     "jdownloader": {
         "downloadCount": "File d'attente",
@@ -870,7 +963,7 @@
         "sitesUp": "Sites actifs",
         "sitesDown": "Sites inactifs",
         "paused": "En pause",
-        "notyetchecked": "Non vérifié",
+        "notyetchecked": "Pas encore vérifié",
         "up": "En ligne",
         "seemsdown": "Semble hors ligne",
         "down": "Hors ligne",
@@ -898,9 +991,38 @@
         "mails": "Courriels",
         "storage": "Stockage"
     },
+    "maintainerr": {
+        "itemsHandled": "Éléments traités",
+        "episodesHandled": "Épisodes traités",
+        "moviesHandled": "Films traités",
+        "showsHandled": "Séries traitées",
+        "seasonsHandled": "Saisons traitées",
+        "reclaimable": "Espace récupérable",
+        "movieReclaimable": "Espace films récupérable",
+        "showReclaimable": "Espace séries récupérable",
+        "totalCapacity": "Espace totale"
+    },
+    "netbird": {
+        "online": "Pairs en ligne",
+        "users": "Utilisateurs",
+        "login_expired": "Connexion expirée"
+    },
     "netdata": {
         "warnings": "Avertissements",
         "criticals": "Urgent"
+    },
+    "ntfy": {
+        "title": "Titre",
+        "priority": "Priorité",
+        "lastReceived": "Dernière réception",
+        "message": "Message",
+        "tags": "Tags",
+        "none": "Aucun",
+        "min": "Min",
+        "low": "Bas",
+        "default": "Défaut",
+        "high": "Haut",
+        "urgent": "Urgent"
     },
     "plantit": {
         "events": "Événements",
@@ -928,7 +1050,7 @@
         "studios": "Studios",
         "movies": "Films",
         "tags": "Tags",
-        "oCount": "0 Compte"
+        "oCount": "O-mètre"
     },
     "tandoor": {
         "users": "Utilisateurs",
@@ -979,15 +1101,15 @@
     "linkwarden": {
         "links": "Liens",
         "collections": "Collections",
-        "tags": "Tags"
+        "tags": "Balises"
     },
     "zabbix": {
         "unclassified": "Non classé",
-        "information": "Informations",
-        "warning": "Attention",
-        "average": "Moyenne",
-        "high": "Élevé",
-        "disaster": ""
+        "information": "Information",
+        "warning": "Avertissement",
+        "average": "Moyen",
+        "high": "Haut",
+        "disaster": "Désastre"
     },
     "lubelogger": {
         "vehicle": "Véhicule",
@@ -1023,7 +1145,15 @@
         "cpu": "CPU",
         "memory": "RAM",
         "disk": "Disque",
-        "network": "Réseau"
+        "network": "Réseau",
+        "temp": "Temp",
+        "load": "Charge",
+        "gpu": "Carte Graphique",
+        "uptime": "Démarré depuis",
+        "services": "Services",
+        "updates": "Mises à jour",
+        "battery": "Batterie",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Applications",
@@ -1136,5 +1266,46 @@
         "songs": "Musiques",
         "time": "Durée",
         "artists": "Artistes"
+    },
+    "arcane": {
+        "containers": "Conteneurs",
+        "images": "Images",
+        "image_updates": "Mises à jour d'images",
+        "images_unused": "Inutilisées",
+        "environment_required": "ID d'environnement requis"
+    },
+    "dockhand": {
+        "running": "En cours d'exécution",
+        "stopped": "Arrêtés",
+        "cpu": "CPU",
+        "memory": "Mémoire",
+        "images": "Images",
+        "volumes": "Volumes",
+        "events_today": "Événements aujourd'hui",
+        "pending_updates": "Mises à jour en attente",
+        "stacks": "Stacks",
+        "paused": "En pause",
+        "total": "Total",
+        "environment_not_found": "Environnement introuvable"
+    },
+    "sparkyfitness": {
+        "eaten": "Mangé",
+        "burned": "Brûlé",
+        "remaining": "Restant",
+        "steps": "Pas"
+    },
+    "syncthing": {
+        "connected": "Connecté",
+        "synced": "Synchronisé",
+        "errors": "Erreurs",
+        "storage": "Stockage"
+    },
+    "sportarr": {
+        "wanted": "Recherché",
+        "queued": "En file d'attente",
+        "leagues": "Ligues"
+    },
+    "feed": {
+        "noItems": "Aucun objet"
     }
 }

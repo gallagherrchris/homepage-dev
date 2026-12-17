@@ -1,8 +1,5 @@
-/* eslint-disable no-console */
 import { promises as fs } from "fs";
 import path from "path";
-
-import yaml from "js-yaml";
 
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import {
@@ -13,6 +10,7 @@ import {
   servicesFromKubernetes,
 } from "utils/config/service-helpers";
 import { cleanWidgetGroups, widgetsFromConfig } from "utils/config/widget-helpers";
+import { loadYaml } from "utils/config/yaml";
 
 /**
  * Compares services by weight then by name.
@@ -31,7 +29,7 @@ export async function bookmarksResponse() {
   const bookmarksYaml = path.join(CONF_DIR, "bookmarks.yaml");
   const rawFileContents = await fs.readFile(bookmarksYaml, "utf8");
   const fileContents = substituteEnvironmentVars(rawFileContents);
-  const bookmarks = yaml.load(fileContents);
+  const bookmarks = loadYaml(fileContents);
 
   if (!bookmarks) return [];
 
@@ -100,7 +98,6 @@ function convertLayoutGroupToGroup(name, layoutGroup) {
 function mergeSubgroups(configuredGroups, mergedGroup) {
   configuredGroups.forEach((group) => {
     if (group.name === mergedGroup.name) {
-      // eslint-disable-next-line no-param-reassign
       group.services = mergedGroup.services;
     } else if (group.groups) {
       mergeSubgroups(group.groups, mergedGroup);
@@ -113,7 +110,7 @@ function ensureParentGroupExists(sortedGroups, configuredGroups, group, definedL
   const parentGroupName = group.parent;
   const parentGroup = findGroupByName(configuredGroups, parentGroupName);
   if (parentGroup && parentGroup.parent) {
-    ensureParentGroupExists(sortedGroups, configuredGroups, parentGroup);
+    ensureParentGroupExists(sortedGroups, configuredGroups, parentGroup, definedLayouts);
   } else {
     const parentGroupIndex = definedLayouts.findIndex((layout) => layout === parentGroupName);
     if (parentGroupIndex > -1) {

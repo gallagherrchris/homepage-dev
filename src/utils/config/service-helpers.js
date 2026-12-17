@@ -2,66 +2,18 @@ import { promises as fs } from "fs";
 import path from "path";
 
 import Docker from "dockerode";
-import yaml from "js-yaml";
 
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
+import { hasProviderReferences, resolveServiceProviders } from "utils/config/service-providers";
 import * as shvl from "utils/config/shvl";
+import { loadYaml } from "utils/config/yaml";
 import kubernetes from "utils/kubernetes/export";
 import createLogger from "utils/logger";
-import widgets from "widgets/widgets";
+import { parseVersionForUrl } from "utils/proxy/api-helpers";
 
 const logger = createLogger("service-helpers");
-
-function handleServiceProviders(services) {
-  const { providers } = getSettings();
-  return services.map((service) => {
-    if (!service.widget || !service.widget.provider) {
-      return service;
-    }
-    if (!providers[service.widget.provider]) {
-      logger.error(`No provider found for service '${service.name}'.`);
-      return service
-    }
-    const widget = widgets[service.widget.type];
-    if (!widget) {
-      logger.errror(`Unknown widget type '${service.widget.type}'. Unable to map provider value(s).`);
-      return service;
-    }
-
-    // TODO: If there is a single provided settings value, assume it is "key"
-    // This allows for less overrides on widget definition
-    if (!widget.providerOverrides) {
-      logger.error(`No providerOverrides configured for ${service.widget.type}.`);
-      return service;
-    }
-    const { providerOverrides } = widget;
-    const providerValues = providers[service.widget.provider];
-    if (typeof providerValues === "object") {
-      const providerOVerrideResults = providerOverrides.reduce((overrideResults, overrideKey) => {
-        if (!providerValues[overrideKey]) {
-          return overrideResults;
-        }
-        return { ...overrideResults, [overrideKey]: providerValues[overrideKey]};
-      }, {});
-      return {
-        ...service,
-        widget: {...service.widget, ...providerOVerrideResults},
-      };
-    }
-    if (providerOverrides.length !== 1) {
-      logger.error(
-        `Multiple potential providerOverrides, but only one value supplied for '${service.name}'. Must specify one of "${providerOverrides.join(", ")}".`,
-      );
-      return service;
-    }
-    return {
-      ...service,
-      widget: { ...service.widget, [providerOverrides[0]]: providerValues },
-    };
-  });
-}
 
 function parseServicesToGroups(services) {
   if (!services) {
@@ -93,7 +45,7 @@ function parseServicesToGroups(services) {
     return {
       name,
       type: "group",
-      services: handleServiceProviders(serviceGroupServices),
+      services: serviceGroupServices,
       groups,
     };
   });
@@ -105,10 +57,49 @@ export async function servicesFromConfig() {
   const servicesYaml = path.join(CONF_DIR, "services.yaml");
   const rawFileContents = await fs.readFile(servicesYaml, "utf8");
   const fileContents = substituteEnvironmentVars(rawFileContents);
-  const services = yaml.load(fileContents);
+  const services = loadYaml(fileContents);
   return parseServicesToGroups(services);
 }
 
+function flattenServices(groups, services = []) {
+  groups.forEach((group) => {
+    (group.services ?? []).forEach((service) => services.push(service));
+    flattenServices(group.groups ?? [], services);
+  });
+  return services;
+}
+
+function dockerWidgets(service) {
+  const widgets = service.widget ? [service.widget, ...(service.widgets ?? [])] : (service.widgets ?? []);
+  return widgets.filter((widget) => widget?.type === "docker");
+}
+
+export async function containersFromConfig(server) {
+  const target = server || "";
+  const services = flattenServices(await servicesFromConfig());
+  // services and docker widgets both carry container + server
+  const refs = services.flatMap((service) => [service, ...dockerWidgets(service)]);
+  const matching = refs.filter((ref) => ref.container && (ref.server || "") === target);
+
+  return new Set(matching.map((ref) => ref.container));
+}
+
+// homepage.foo -> foo, homepage.instance.<this instance>.foo -> foo, another instance -> null
+export function homepageLabelValue(label, instanceName) {
+  if (!label.startsWith("homepage.")) return null;
+
+  const value = label.replace("homepage.", "");
+  if (!value.startsWith("instance.")) return value;
+  if (instanceName && value.startsWith(`instance.${instanceName}.`)) {
+    return value.replace(`instance.${instanceName}.`, "");
+  }
+
+  return null;
+}
+
+export function hasHomepageLabels(labels, instanceName) {
+  return Object.keys(labels ?? {}).some((label) => homepageLabelValue(label, instanceName) !== null);
+}
 
 export async function servicesFromDocker() {
   checkAndCopyConfig("docker.yaml");
@@ -116,7 +107,7 @@ export async function servicesFromDocker() {
   const dockerYaml = path.join(CONF_DIR, "docker.yaml");
   const rawDockerFileContents = await fs.readFile(dockerYaml, "utf8");
   const dockerFileContents = substituteEnvironmentVars(rawDockerFileContents);
-  const servers = yaml.load(dockerFileContents);
+  const servers = loadYaml(dockerFileContents);
 
   if (!servers) {
     return [];
@@ -137,7 +128,7 @@ export async function servicesFromDocker() {
         // bad docker connections can result in a <Buffer ...> object?
         // in any case, this ensures the result is the expected array
         if (!Array.isArray(containers)) {
-          return [];
+          return { server: serverName, services: [] };
         }
 
         const discovered = containers.map((container) => {
@@ -145,29 +136,23 @@ export async function servicesFromDocker() {
           const containerLabels = isSwarm ? shvl.get(container, "Spec.Labels") : container.Labels;
           const containerName = isSwarm ? shvl.get(container, "Spec.Name") : container.Names[0];
 
-          Object.keys(containerLabels).forEach((label) => {
-            if (label.startsWith("homepage.")) {
-              let value = label.replace("homepage.", "");
-              if (instanceName && value.startsWith(`instance.${instanceName}.`)) {
-                value = value.replace(`instance.${instanceName}.`, "");
-              } else if (value.startsWith("instance.")) {
-                return;
-              }
+          Object.keys(containerLabels ?? {}).forEach((label) => {
+            const value = homepageLabelValue(label, instanceName);
+            if (value === null) return;
 
-              if (!constructedService) {
-                constructedService = {
-                  container: containerName.replace(/^\//, ""),
-                  server: serverName,
-                  weight: 0,
-                  type: "service",
-                };
-              }
-              let substitutedVal = substituteEnvironmentVars(containerLabels[label]);
-              if (value === "widget.version" || /^widgets\[\d+\]\.version$/.test(value)) {
-                substitutedVal = parseInt(substitutedVal, 10);
-              }
-              shvl.set(constructedService, value, substitutedVal);
+            if (!constructedService) {
+              constructedService = {
+                container: containerName.replace(/^\//, ""),
+                server: serverName,
+                weight: 0,
+                type: "service",
+              };
             }
+            let substitutedVal = substituteEnvironmentVars(containerLabels[label]);
+            if (value === "widget.version" || /^widgets\[\d+\]\.version$/.test(value)) {
+              substitutedVal = parseVersionForUrl(substitutedVal);
+            }
+            shvl.set(constructedService, value, substitutedVal);
           });
 
           if (constructedService && (!constructedService.name || !constructedService.group)) {
@@ -239,6 +224,7 @@ export async function servicesFromKubernetes() {
 
     const resources = [...ingressList, ...traefikIngressList, ...httpRouteList];
 
+    /* c8 ignore next 3 -- resources is always an array once the spreads succeed */
     if (!resources) {
       return [];
     }
@@ -309,6 +295,9 @@ export function cleanServiceGroups(groups) {
           highlight,
           type,
 
+          // arcane
+          env,
+
           // azuredevops
           repositoryId,
           userEmail,
@@ -345,19 +334,28 @@ export function cleanServiceGroups(groups) {
           // diskstation
           volume,
 
+          // dispatcharr
+          enableActiveStreams,
+
           // docker
           container,
           server,
+
+          // dockhand
+          environment,
 
           // emby, jellyfin
           enableBlocks,
           enableNowPlaying,
           enableMediaControl,
 
-          // emby, jellyfin, tautulli
+          // emby, jellyfin, tautulli, tracearr
           enableUser,
           expandOneStreamToTwoRows,
           showEpisodeNumber,
+
+          // feed
+          layout,
 
           // frigate
           enableRecentEvents,
@@ -365,7 +363,7 @@ export function cleanServiceGroups(groups) {
           // gamedig
           gameToken,
 
-          // authentik, beszel, glances, immich, komga, mealie, netalertx, pihole, pfsense, speedtest
+          // arcane, authentik, beszel, glances, immich, komga, mealie, netalertx, pihole, pfsense, speedtest
           version,
 
           // glances
@@ -373,6 +371,8 @@ export function cleanServiceGroups(groups) {
           metric,
           pointsLimit,
           diskUnits,
+          chartMin,
+          chartMax,
 
           // glances, customapi, iframe, prometheusmetric
           refreshInterval,
@@ -435,6 +435,9 @@ export function cleanServiceGroups(groups) {
 
           // proxmoxbackupserver
           datastore,
+
+          // qui
+          instance,
 
           // speedtest
           bitratePrecision,
@@ -517,6 +520,10 @@ export function cleanServiceGroups(groups) {
           if (repositoryId) widget.repositoryId = repositoryId;
         }
 
+        if (type === "arcane") {
+          if (env !== undefined) widget.env = env;
+        }
+
         if (type === "beszel") {
           if (systemId) widget.systemId = systemId;
         }
@@ -541,6 +548,9 @@ export function cleanServiceGroups(groups) {
         }
         if (type === "portainer") {
           if (kubernetes) widget.kubernetes = !!JSON.parse(kubernetes);
+        }
+        if (type === "qui") {
+          if (instance !== undefined) widget.instance = instance;
         }
         if (type === "proxmox") {
           if (node) widget.node = node;
@@ -579,11 +589,14 @@ export function cleanServiceGroups(groups) {
           if (enableBlocks !== undefined) widget.enableBlocks = JSON.parse(enableBlocks);
           if (enableNowPlaying !== undefined) widget.enableNowPlaying = JSON.parse(enableNowPlaying);
         }
-        if (["emby", "jellyfin", "tautulli"].includes(type)) {
+        if (["emby", "jellyfin", "tautulli", "tracearr"].includes(type)) {
           if (expandOneStreamToTwoRows !== undefined)
             widget.expandOneStreamToTwoRows = !!JSON.parse(expandOneStreamToTwoRows);
           if (showEpisodeNumber !== undefined) widget.showEpisodeNumber = !!JSON.parse(showEpisodeNumber);
           if (enableUser !== undefined) widget.enableUser = !!JSON.parse(enableUser);
+        }
+        if (type === "tracearr") {
+          if (view !== undefined) widget.view = view;
         }
         if (["sonarr", "radarr"].includes(type)) {
           if (enableQueue !== undefined) widget.enableQueue = JSON.parse(enableQueue);
@@ -595,6 +608,9 @@ export function cleanServiceGroups(groups) {
         if (["diskstation", "qnap"].includes(type)) {
           if (volume) widget.volume = volume;
         }
+        if (["dispatcharr"].includes(type)) {
+          if (enableActiveStreams) widget.enableActiveStreams = !!JSON.parse(enableActiveStreams);
+        }
         if (type === "gamedig") {
           if (gameToken) widget.gameToken = gameToken;
         }
@@ -604,10 +620,13 @@ export function cleanServiceGroups(groups) {
         }
         if (
           [
+            "arcane",
             "authentik",
             "beszel",
+            "fileflows",
             "glances",
             "immich",
+            "jellyfin",
             "komga",
             "mealie",
             "netalertx",
@@ -617,9 +636,11 @@ export function cleanServiceGroups(groups) {
             "wgeasy",
             "grafana",
             "gluetun",
+            "vikunja",
+            "pulse",
           ].includes(type)
         ) {
-          if (version) widget.version = parseInt(version, 10);
+          widget.version = parseVersionForUrl(version);
         }
         if (type === "glances") {
           if (metric) widget.metric = metric;
@@ -631,6 +652,8 @@ export function cleanServiceGroups(groups) {
           if (refreshInterval) widget.refreshInterval = refreshInterval;
           if (pointsLimit) widget.pointsLimit = pointsLimit;
           if (diskUnits) widget.diskUnits = diskUnits;
+          if (chartMin !== undefined) widget.chartMin = chartMin;
+          if (chartMax !== undefined) widget.chartMax = chartMax;
         }
         if (type === "mjpeg") {
           if (stream) widget.stream = stream;
@@ -648,13 +671,31 @@ export function cleanServiceGroups(groups) {
           if (refreshInterval) widget.refreshInterval = refreshInterval;
         }
         if (type === "calendar") {
-          if (integrations) widget.integrations = integrations;
+          if (integrations) {
+            if (Array.isArray(integrations)) {
+              widget.integrations = integrations.map((integration) => {
+                if (!integration || typeof integration !== "object") {
+                  return integration;
+                }
+                const { url, ...integrationWithoutUrl } = integration;
+                return integrationWithoutUrl;
+              });
+            } else {
+              widget.integrations = integrations;
+            }
+          }
           if (firstDayInWeek) widget.firstDayInWeek = firstDayInWeek;
           if (view) widget.view = view;
           if (maxEvents) widget.maxEvents = maxEvents;
           if (previousDays) widget.previousDays = previousDays;
           if (showTime) widget.showTime = showTime;
           if (timezone) widget.timezone = timezone;
+        }
+        if (type === "feed") {
+          if (layout) widget.layout = layout;
+        }
+        if (type === "dockhand") {
+          if (environment) widget.environment = environment;
         }
         if (type === "hdhomerun") {
           if (tuner !== undefined) widget.tuner = tuner;
@@ -678,6 +719,7 @@ export function cleanServiceGroups(groups) {
           if (enableRecentEvents !== undefined) widget.enableRecentEvents = enableRecentEvents;
         }
         if (type === "technitium") {
+          if (node !== undefined) widget.node = node;
           if (range !== undefined) widget.range = range;
         }
         if (type === "lubelogger") {
@@ -742,7 +784,14 @@ export async function getServiceItem(group, service) {
   const serviceGroup = findGroupByName(configuredServices, group);
   if (serviceGroup) {
     const serviceEntry = serviceGroup.services.find((s) => s.name === service);
-    if (serviceEntry) return serviceEntry;
+    if (serviceEntry) {
+      if (!hasProviderReferences(serviceEntry)) return serviceEntry;
+
+      const { default: widgetRegistry } = await import("widgets/widgets");
+      const { providers } = getSettings();
+
+      return resolveServiceProviders(serviceEntry, providers, widgetRegistry, logger);
+    }
   }
 
   const discoveredServices = await servicesFromDocker();
@@ -766,8 +815,8 @@ export async function getServiceItem(group, service) {
 export default async function getServiceWidget(group, service, index) {
   const serviceItem = await getServiceItem(group, service);
   if (serviceItem) {
-    const { widget, widgets: serviceWidgets } = serviceItem;
-    return index > -1 && serviceWidgets ? serviceWidgets[index] : widget;
+    const { widget, widgets } = serviceItem;
+    return index > -1 && widgets ? widgets[index] : widget;
   }
   return false;
 }

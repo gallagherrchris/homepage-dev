@@ -20,6 +20,18 @@
         "minutes": "m",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Uitloggen",
+        "loginRequired": "Inloggen vereist",
+        "loginDescription": "Log in om uw dashboard te bekijken.",
+        "signIn": "Inloggen",
+        "password": "Wachtwoord",
+        "loginVia": "Inloggen via {{provider}}",
+        "redirecting": "Doorverwijzen naar {{provider}}",
+        "invalidPassword": "Ongeldig wachtwoord. Probeer het opnieuw.",
+        "authenticationError": "Verificatiefout",
+        "authenticationErrorDescription": "Authenticatie is uitgeschakeld of onjuist geconfigureerd."
+    },
     "widget": {
         "missing_type": "Ontbrekende Widget Type: {{type}}",
         "api_error": "API fout",
@@ -36,7 +48,9 @@
         "wait": "Even geduld"
     },
     "search": {
-        "placeholder": "Zoeken…"
+        "placeholder": "Zoeken…",
+        "provider": "Zoekmachine: {{name}}",
+        "select_provider": "Selecteer zoekmachine"
     },
     "resources": {
         "cpu": "CPU",
@@ -66,6 +80,20 @@
         "wait": "Even geduld",
         "empty_data": "Subsysteem status onbekend"
     },
+    "unifi_drive": {
+        "healthy": "Gezond",
+        "degraded": "Gedegradeerd",
+        "no_data": "Geen opslaggegevens beschikbaar"
+    },
+    "duplicati": {
+        "jobs": "Taken",
+        "stored": "Opgeslagen",
+        "lastBackup": "Laatst uitgevoerd",
+        "nextRun": "Volgende uitvoering",
+        "running": "Lopend",
+        "warnings": "Waarschuwingen",
+        "errors": "Fouten"
+    },
     "docker": {
         "rx": "RX",
         "tx": "TX",
@@ -80,7 +108,12 @@
         "unhealthy": "Ongezond",
         "not_found": "Niet Gevonden",
         "exited": "Gestopt",
-        "partial": "Gedeeltelijk"
+        "partial": "Gedeeltelijk",
+        "created": "Aangemaakt",
+        "paused": "Gepauzeerd",
+        "restarting": "Herstarten",
+        "removing": "Bezig met verwijderen",
+        "dead": "Dood"
     },
     "ping": {
         "error": "Fout",
@@ -106,6 +139,17 @@
         "series": "Series",
         "episodes": "Afleveringen",
         "songs": "Nummers"
+    },
+    "jellyfin": {
+        "playing": "Speelt",
+        "transcoding": "Bezig met transcoderen",
+        "bitrate": "Bitrate",
+        "no_active": "Geen Actieve Streams",
+        "movies": "Films",
+        "series": "Series",
+        "episodes": "Afleveringen",
+        "songs": "Nummers",
+        "albums": "Albums"
     },
     "esphome": {
         "offline": "Offline",
@@ -174,6 +218,13 @@
         "no_active": "Geen Actieve Streams",
         "plex_connection_error": "Controleer Plex Connectie"
     },
+    "tracearr": {
+        "no_active": "Geen Actieve Streams",
+        "streams": "Streams",
+        "transcodes": "Transcodes",
+        "directplay": "Directe Afspelen",
+        "bitrate": "Bitrate"
+    },
     "omada": {
         "connectedAp": "Verbonden APs",
         "activeUser": "Actieve apparaten",
@@ -212,7 +263,18 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "Leech",
-        "seed": "Delen"
+        "seed": "Delen",
+        "complete": "Complete"
+    },
+    "qui": {
+        "leech": "Leech",
+        "download": "Download",
+        "seed": "Seed",
+        "upload": "Upload",
+        "total": "Totaal",
+        "errored": "Mislukt",
+        "ratio": "Verhouding",
+        "freeSpace": "Vrij"
     },
     "qnap": {
         "cpuUsage": "CPU Verbruik",
@@ -272,17 +334,13 @@
         "approved": "Goedgekeurd",
         "available": "Beschikbaar"
     },
-    "jellyseerr": {
+    "seerr": {
         "pending": "In afwachting",
         "approved": "Goedgekeurd",
         "available": "Beschikbaar",
-        "issues": "Open Issues"
-    },
-    "overseerr": {
-        "pending": "In afwachting",
+        "completed": "Voltooid",
         "processing": "Verwerken",
-        "approved": "Goedgekeurd",
-        "available": "Beschikbaar"
+        "issues": "Openstaande issues"
     },
     "netalertx": {
         "total": "Totaal",
@@ -294,7 +352,7 @@
         "queries": "Verzoeken",
         "blocked": "Geblokkeerd",
         "blocked_percent": "Geblokkeerde %",
-        "gravity": "Gravity"
+        "gravity": "Gewicht"
     },
     "adguard": {
         "queries": "Verzoeken",
@@ -310,7 +368,10 @@
     "portainer": {
         "running": "Actief",
         "stopped": "Gestopt",
-        "total": "Totaal"
+        "total": "Totaal",
+        "applications": "Applicaties",
+        "services": "Diensten",
+        "namespaces": "Namespaces"
     },
     "suwayomi": {
         "download": "Gedownload",
@@ -326,6 +387,16 @@
         "address": "Adres",
         "expires": "Verloopt",
         "never": "Nooit",
+        "user": "Gebruiker",
+        "hostname": "Hostnaam",
+        "name": "Naam",
+        "client_version": "Client versie",
+        "os": "OS",
+        "created": "Aangemaakt",
+        "authorized": "Geautoriseerd",
+        "is_external": "Is extern",
+        "update_available": "Update beschikbaar",
+        "tags": "Labels",
         "last_seen": "Laatst Gezien",
         "now": "Nu",
         "years": "{{number}}j",
@@ -334,7 +405,9 @@
         "hours": "{{number}}u",
         "minutes": "{{number}}m",
         "seconds": "{{number}}s",
-        "ago": "{{value}} Geleden"
+        "ago": "{{value}} Geleden",
+        "true": "Ja",
+        "false": "Nee"
     },
     "technitium": {
         "totalQueries": "Verzoeken",
@@ -342,11 +415,11 @@
         "totalServerFailure": "Gefaald",
         "totalNxDomain": "NX Domains",
         "totalRefused": "Geweigerd",
-        "totalAuthoritative": "Authoritative",
-        "totalRecursive": "Recursive",
+        "totalAuthoritative": "Gezaghebbend",
+        "totalRecursive": "Recursief",
         "totalCached": "Gecached",
         "totalBlocked": "Geblokkeerd",
-        "totalDropped": "Dropped",
+        "totalDropped": "Verwijderd",
         "totalClients": "Cliënten"
     },
     "tdarr": {
@@ -419,7 +492,8 @@
         "version": "Versie",
         "status": "Status",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Gelezen",
@@ -428,13 +502,19 @@
     "authentik": {
         "users": "Gebruikers",
         "loginsLast24H": "Logins (24u)",
-        "failedLoginsLast24H": "Mislukte Logins (24u)"
+        "failedLoginsLast24H": "Mislukte Logins (24u)",
+        "authorizationsLast24H": "Auths (24h)"
     },
     "proxmox": {
         "mem": "GEH",
         "cpu": "CPU",
         "lxc": "LXC",
         "vms": "VM's"
+    },
+    "pulse": {
+        "nodes": "Nodes",
+        "vms": "VM's",
+        "lxcs": "LXC's"
     },
     "glances": {
         "cpu": "CPU",
@@ -546,7 +626,7 @@
         "never": "Nog geen pings"
     },
     "watchtower": {
-        "containers_scanned": "Gescanned",
+        "containers_scanned": "Gescand",
         "containers_updated": "Bijgewerkt",
         "containers_failed": "Gefaald"
     },
@@ -564,7 +644,7 @@
     },
     "truenas": {
         "load": "Belasting",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "alerts": "Waarschuwingen"
     },
     "pyload": {
@@ -601,17 +681,17 @@
         "total": "Totaal"
     },
     "pangolin": {
-        "orgs": "Orgs",
+        "orgs": "Organisaties",
         "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
-        "traffic": "Traffic",
+        "resources": "Bronnen",
+        "targets": "Doelen",
+        "traffic": "Netwerkverkeer",
         "in": "In",
-        "out": "Out"
+        "out": "Uit"
     },
     "peanut": {
         "battery_charge": "Batterij opladen",
-        "ups_load": "UPS-belasting",
+        "ups_load": "UPS belasting",
         "ups_status": "UPS status",
         "online": "Online",
         "on_battery": "Op batterij",
@@ -624,7 +704,7 @@
     "mikrotik": {
         "cpuLoad": "CPU Belasting",
         "memoryUsed": "Geheugen Gebruikt",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "numberOfLeases": "Leases"
     },
     "xteve": {
@@ -671,7 +751,7 @@
         "wanIP": "WAN IP"
     },
     "proxmoxbackupserver": {
-        "datastore_usage": "Data Opslag",
+        "datastore_usage": "Datastore",
         "failed_tasks_24h": "Gefaalde taken 24u",
         "cpu_usage": "CPU",
         "memory_usage": "Geheugen"
@@ -685,7 +765,7 @@
     "uptimekuma": {
         "up": "Sites Bereikbaar",
         "down": "Sites Onbereikbaar",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "incident": "Incident",
         "m": "m"
     },
@@ -702,8 +782,12 @@
     },
     "diskstation": {
         "days": "Dagen",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "volumeAvailable": "Beschikbaar"
+    },
+    "dispatcharr": {
+        "channels": "Kanalen",
+        "streams": "Streams"
     },
     "mylar": {
         "series": "Series",
@@ -720,7 +804,8 @@
         "queue": "Wachtrij",
         "processing": "Verwerken",
         "processed": "Verwerkt",
-        "time": "Tijd"
+        "time": "Tijd",
+        "failed": "Failed"
     },
     "firefly": {
         "networth": "Totaal eigen vermogen",
@@ -733,7 +818,7 @@
         "alertstriggered": "Getriggerde Alerts"
     },
     "nextcloud": {
-        "cpuload": "Cpu Belasting",
+        "cpuload": "CPU Belasting",
         "memoryusage": "Geheugen Gebruik",
         "freespace": "Vrije Ruimte",
         "activeusers": "Actieve Gebruikers",
@@ -764,13 +849,13 @@
     "gatus": {
         "up": "Sites Online",
         "down": "Sites Offline",
-        "uptime": "Uptime"
+        "uptime": "Tijd online"
     },
     "ghostfolio": {
         "gross_percent_today": "Vandaag",
         "gross_percent_1y": "Een jaar",
         "gross_percent_max": "Altijd",
-        "net_worth": "Net Worth"
+        "net_worth": "Totaal eigen vermogen"
     },
     "audiobookshelf": {
         "podcasts": "Podcasts",
@@ -794,8 +879,16 @@
         "series": "Series"
     },
     "booklore": {
-        "libraries": "Libraries",
+        "libraries": "Bibliotheken",
+        "books": "Boeken",
+        "reading": "Lezen",
+        "finished": "Voltooid"
+    },
+    "bookorbit": {
         "books": "Books",
+        "authors": "Authors",
+        "series": "Series",
+        "storage": "Storage",
         "reading": "Reading",
         "finished": "Finished"
     },
@@ -818,7 +911,7 @@
         "failed": "Gefaald",
         "canceled": "Afgebroken",
         "inProgress": "Voortgaand",
-        "totalPrs": "Totaal PRs",
+        "totalPrs": "Totaal PR's",
         "myPrs": "Mijn PR's",
         "approved": "Goedgekeurd"
     },
@@ -855,7 +948,7 @@
         "failed": "Gefaald"
     },
     "openwrt": {
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "cpuLoad": "CPU Load Gem. (5m)",
         "up": "Online",
         "down": "Offline",
@@ -864,7 +957,7 @@
     },
     "uptimerobot": {
         "status": "Status",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "lastDown": "Laatste Downtime",
         "downDuration": "Duur Downtime",
         "sitesUp": "Sites Online",
@@ -886,21 +979,50 @@
     },
     "romm": {
         "platforms": "Platformen",
-        "totalRoms": "Games",
+        "totalRoms": "Spellen",
         "saves": "Saves",
-        "states": "States",
-        "screenshots": "Screenshots ",
+        "states": "Toestand",
+        "screenshots": "Schermafbeeldingen",
         "totalfilesize": "Totale grootte"
     },
     "mailcow": {
         "domains": "Domeinen",
         "mailboxes": "Mailboxen",
-        "mails": "Mails",
+        "mails": "E-mails",
         "storage": "Opslag"
+    },
+    "maintainerr": {
+        "itemsHandled": "Items behandeld",
+        "episodesHandled": "Afleveringen behandeld",
+        "moviesHandled": "Films behandeld",
+        "showsHandled": "Series behandeld",
+        "seasonsHandled": "Seizoenen behandeld",
+        "reclaimable": "Herroepbaar",
+        "movieReclaimable": "Film herroepbaar",
+        "showReclaimable": "Serie herroepbaar",
+        "totalCapacity": "Totale capaciteit"
+    },
+    "netbird": {
+        "online": "Online Peers",
+        "users": "Users",
+        "login_expired": "Login Expired"
     },
     "netdata": {
         "warnings": "Waarschuwingen",
         "criticals": "Kritiek"
+    },
+    "ntfy": {
+        "title": "Titel",
+        "priority": "Prioriteit",
+        "lastReceived": "Laatst ontvangen",
+        "message": "Melding",
+        "tags": "Labels",
+        "none": "Geen",
+        "min": "Min",
+        "low": "Laag",
+        "default": "Standaard",
+        "high": "Hoog",
+        "urgent": "Spoed"
     },
     "plantit": {
         "events": "Gebeurtenissen",
@@ -910,8 +1032,8 @@
     },
     "gitea": {
         "notifications": "Notificaties",
-        "issues": "Issues",
-        "pulls": "Pull Requests",
+        "issues": "Problemen",
+        "pulls": "Pull verzoeken",
         "repositories": "Bronnen"
     },
     "stash": {
@@ -955,7 +1077,7 @@
     },
     "swagdashboard": {
         "proxied": "Proxied",
-        "auth": "With Auth",
+        "auth": "Met authenticatie",
         "outdated": "Verouderd",
         "banned": "Verbannen"
     },
@@ -968,31 +1090,31 @@
         "stocks": "Aandelen",
         "loading": "Laden",
         "open": "Open - US Market",
-        "closed": "Closed - US Market",
+        "closed": "Gesloten - US Market",
         "invalidConfiguration": "Ongeldige configuratie"
     },
     "frigate": {
         "cameras": "Camera's",
-        "uptime": "Uptime",
+        "uptime": "Tijd online",
         "version": "Versie"
     },
     "linkwarden": {
         "links": "Links",
-        "collections": "Collections",
+        "collections": "Collecties",
         "tags": "Labels"
     },
     "zabbix": {
         "unclassified": "Niet geclassificeerd",
         "information": "Informatie",
         "warning": "Waarschuwingen",
-        "average": "Average",
-        "high": "High",
-        "disaster": "Disaster"
+        "average": "Gemiddeld",
+        "high": "Hoog",
+        "disaster": "Ramp"
     },
     "lubelogger": {
         "vehicle": "Voertuig",
         "vehicles": "Voertuigen",
-        "serviceRecords": "Service Historie",
+        "serviceRecords": "Onderhoudsgeschiedenis",
         "reminders": "Herinneringen",
         "nextReminder": "Volgende Herinnering",
         "none": "Geen"
@@ -1023,7 +1145,15 @@
         "cpu": "CPU",
         "memory": "GEH",
         "disk": "Schijf",
-        "network": "NET"
+        "network": "NET",
+        "temp": "Temp",
+        "load": "Load",
+        "gpu": "GPU",
+        "uptime": "Uptime",
+        "services": "Services",
+        "updates": "Updates",
+        "battery": "Battery",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Apps",
@@ -1041,7 +1171,7 @@
     "gitlab": {
         "groups": "Groepen",
         "issues": "Issues",
-        "merges": "Merge Verzoeken",
+        "merges": "Samenvoegverzoeken",
         "projects": "Projecten"
     },
     "apcups": {
@@ -1064,7 +1194,7 @@
         "disconnected": "Verbinding verbroken",
         "updateStatus": "Update",
         "update_yes": "Beschikbaar",
-        "update_no": "Up to date",
+        "update_no": "Bijgewerkt tot nu",
         "downloads": "Downloads",
         "uploads": "Uploads",
         "sharedFiles": "Bestanden"
@@ -1121,7 +1251,7 @@
         "memoryAvailable": "Geheugen Beschikbaar",
         "arrayUsed": "Array Gebruikt",
         "arrayFree": "Array beschikbaar",
-        "poolUsed": "{{pool}} gebruikt",
+        "poolUsed": "{{pool}} Gebruikt",
         "poolFree": "{{pool}} Beschikbaar"
     },
     "backrest": {
@@ -1136,5 +1266,46 @@
         "songs": "Nummers",
         "time": "Tijd",
         "artists": "Artiesten"
+    },
+    "arcane": {
+        "containers": "Containers",
+        "images": "Images",
+        "image_updates": "Schijfkopie updates",
+        "images_unused": "Niet gebruikt",
+        "environment_required": "Omgevings-ID vereist"
+    },
+    "dockhand": {
+        "running": "Actief",
+        "stopped": "Gestopt",
+        "cpu": "CPU",
+        "memory": "Geheugen",
+        "images": "Schijfkopie",
+        "volumes": "Volumes",
+        "events_today": "Gebeurtenissen van vandaag",
+        "pending_updates": "Updates in afwachting",
+        "stacks": "Stacks",
+        "paused": "Gepauzeerd",
+        "total": "Totaal",
+        "environment_not_found": "Omgeving niet gevonden"
+    },
+    "sparkyfitness": {
+        "eaten": "Gegeten",
+        "burned": "Verbrand",
+        "remaining": "Resterend",
+        "steps": "Stappen"
+    },
+    "syncthing": {
+        "connected": "Verbonden",
+        "synced": "Gesynchroniseerd",
+        "errors": "Fouten",
+        "storage": "Opslag"
+    },
+    "sportarr": {
+        "wanted": "Gewenst",
+        "queued": "In de wachtrij",
+        "leagues": "Competities"
+    },
+    "feed": {
+        "noItems": "No items"
     }
 }

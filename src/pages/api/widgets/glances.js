@@ -1,5 +1,7 @@
+import { withAuth } from "utils/auth";
 import { getPrivateWidgetOptions } from "utils/config/widget-helpers";
 import createLogger from "utils/logger";
+import { parseVersionForUrl } from "utils/proxy/api-helpers";
 import { httpProxy } from "utils/proxy/http";
 
 const logger = createLogger("glances");
@@ -38,14 +40,16 @@ async function retrieveFromGlancesAPI(privateWidgetOptions, endpoint) {
     throw new Error(errorMessage);
   }
 
-  return JSON.parse(Buffer.from(data).toString());
+  const json = JSON.parse(Buffer.from(data).toString());
+  // Glances 5 wraps list endpoints in { data: [...] }
+  return json?.data ?? json;
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const { index, cputemp: includeCpuTemp, uptime: includeUptime, disk: includeDisks, version } = req.query;
 
   const privateWidgetOptions = await getPrivateWidgetOptions("glances", index);
-  privateWidgetOptions.version = version ?? 3;
+  privateWidgetOptions.version = parseVersionForUrl(version, 3);
 
   try {
     const cpuData = await retrieveFromGlancesAPI(privateWidgetOptions, "cpu");
@@ -75,3 +79,5 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: e.message });
   }
 }
+
+export default withAuth(handler);

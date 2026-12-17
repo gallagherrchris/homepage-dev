@@ -7,14 +7,14 @@ import widgets from "widgets/widgets";
 const proxyName = "backrestProxyHandler";
 const logger = createLogger(proxyName);
 
-function sumField(plans, field) {
+export function sumField(plans, field) {
   return plans.reduce((sum, plan) => {
     const num = Number(plan[field]);
     return sum + (Number.isNaN(num) ? 0 : num);
   }, 0);
 }
 
-function buildResponse(plans) {
+export function buildResponse(plans) {
   const numSuccess30Days = sumField(plans, "backupsSuccessLast30days");
   const numFailure30Days = sumField(plans, "backupsFailed30days");
   const bytesAdded30Days = sumField(plans, "bytesAddedLast30days");
@@ -71,7 +71,7 @@ export default async function backrestProxyHandler(req, res) {
   const url = new URL(formatApiCall(api, { endpoint, ...widget }));
 
   try {
-    const [status, contentType, data] = await httpProxy(url, {
+    const [status, , data] = await httpProxy(url, {
       method: "POST",
       body: JSON.stringify({}),
       headers,
@@ -82,13 +82,13 @@ export default async function backrestProxyHandler(req, res) {
       return res.status(500).send({ error: { message: "Error getting data from Backrest", url, data } });
     }
 
-    if (contentType) res.setHeader("Content-Type", "application/json");
     const plans = asJson(data).planSummaries;
     if (!Array.isArray(plans)) {
       logger.error("Invalid plans data: %s", JSON.stringify(plans));
       return res.status(500).send({ error: { message: "Invalid plans data", url, data } });
     }
     const response = buildResponse(plans);
+    res.setHeader("Content-Type", "application/json");
     return res.status(status).send(response);
   } catch (error) {
     logger.error("Exception calling Backrest API: %s", error.message);

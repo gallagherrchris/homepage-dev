@@ -20,6 +20,18 @@
         "minutes": "m",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Tanca la sessió",
+        "loginRequired": "Cal iniciar la sessió",
+        "loginDescription": "Inicieu la sessió per veure el vostre tauler.",
+        "signIn": "Inicia la sessió",
+        "password": "Contrasenya",
+        "loginVia": "Inicia la sessió amb {{provider}}",
+        "redirecting": "S'està redirigint a {{provider}}",
+        "invalidPassword": "La contrasenya no és vàlida. Torneu-ho a provar.",
+        "authenticationError": "Error d'autenticació",
+        "authenticationErrorDescription": "L'autenticació està desactivada o mal configurada."
+    },
     "widget": {
         "missing_type": "Falta el tipus de widget: {{type}}",
         "api_error": "Error d'API",
@@ -36,7 +48,9 @@
         "wait": "Si us plau, espereu"
     },
     "search": {
-        "placeholder": "Cerca…"
+        "placeholder": "Cerca…",
+        "provider": "Motor de cerca: {{name}}",
+        "select_provider": "Escull motor de cerca"
     },
     "resources": {
         "cpu": "CPU",
@@ -61,10 +75,24 @@
         "wlan_devices": "Dispositius WLAN",
         "lan_users": "Usuaris LAN",
         "wlan_users": "Usuaris WLAN",
-        "up": "UP",
+        "up": "ACTIU",
         "down": "INACTIU",
         "wait": "Si us plau espera",
         "empty_data": "Estat del subsistema desconegut"
+    },
+    "unifi_drive": {
+        "healthy": "Saludable",
+        "degraded": "Degradat",
+        "no_data": "Sense dades d'emmagatzematge disponible"
+    },
+    "duplicati": {
+        "jobs": "Tasques",
+        "stored": "Desat",
+        "lastBackup": "Darrera execució",
+        "nextRun": "Propera execució",
+        "running": "En execució",
+        "warnings": "Avisos",
+        "errors": "Errors"
     },
     "docker": {
         "rx": "Rebut",
@@ -80,7 +108,12 @@
         "unhealthy": "No saludable",
         "not_found": "No trobat",
         "exited": "Tancat",
-        "partial": "Parcial"
+        "partial": "Parcial",
+        "created": "Creat",
+        "paused": "Pausat",
+        "restarting": "Reiniciant",
+        "removing": "Eliminant",
+        "dead": "Mort"
     },
     "ping": {
         "error": "Error",
@@ -93,8 +126,8 @@
         "http_status": "Estat HTTP",
         "error": "Error",
         "response": "Resposta",
-        "down": "Down",
-        "up": "Up",
+        "down": "Inactiu",
+        "up": "Actiu",
         "not_available": "No disponible"
     },
     "emby": {
@@ -107,12 +140,23 @@
         "episodes": "Episodis",
         "songs": "Cançons"
     },
+    "jellyfin": {
+        "playing": "Reproduïnt",
+        "transcoding": "Transcodificant",
+        "bitrate": "Taxa de bits",
+        "no_active": "Sense reproduccions actives",
+        "movies": "Pel·lícules",
+        "series": "Sèries",
+        "episodes": "Episodis",
+        "songs": "Cançons",
+        "albums": "Àlbums"
+    },
     "esphome": {
-        "offline": "Offline",
-        "offline_alt": "Offline",
+        "offline": "Desconnectat",
+        "offline_alt": "Desconnectat",
         "online": "En línia",
         "total": "Total",
-        "unknown": "Unknown"
+        "unknown": "Desconegut"
     },
     "evcc": {
         "pv_power": "Producció",
@@ -133,7 +177,7 @@
         "unread": "Sense llegir"
     },
     "fritzbox": {
-        "connectionStatus": "Status",
+        "connectionStatus": "Estat",
         "connectionStatusUnconfigured": "Sense configurar",
         "connectionStatusConnecting": "Connectant",
         "connectionStatusAuthenticating": "Autenticant",
@@ -141,11 +185,11 @@
         "connectionStatusDisconnecting": "Desconnectant",
         "connectionStatusDisconnected": "Desconnectat",
         "connectionStatusConnected": "Connectat",
-        "uptime": "Uptime",
+        "uptime": "Temps en funcionament",
         "maxDown": "Màx. Descàrrega",
         "maxUp": "Màx. Càrrega",
-        "down": "Down",
-        "up": "Up",
+        "down": "Inactiu",
+        "up": "Actiu",
         "received": "Rebuts",
         "sent": "Enviats",
         "externalIPAddress": "IP ext.",
@@ -168,17 +212,24 @@
         "passes": "Aprovat"
     },
     "tautulli": {
-        "playing": "Playing",
-        "transcoding": "Transcoding",
-        "bitrate": "Bitrate",
-        "no_active": "No Active Streams",
+        "playing": "Reproduïnt",
+        "transcoding": "Transcodificant",
+        "bitrate": "Taxa de bits",
+        "no_active": "Sense reproduccions actives",
         "plex_connection_error": "Comprova la connexió de Plex"
+    },
+    "tracearr": {
+        "no_active": "Sense reproduccions actives",
+        "streams": "Transmissions",
+        "transcodes": "Transcodificacions",
+        "directplay": "Reproducció directa",
+        "bitrate": "Taxa de bits"
     },
     "omada": {
         "connectedAp": "AP connectats",
         "activeUser": "Dispositius actius",
         "alerts": "Alertes",
-        "connectedGateways": "Connected gateways",
+        "connectedGateways": "Pasarel·les connectades",
         "connectedSwitches": "Conmutadors connectats"
     },
     "nzbget": {
@@ -189,30 +240,41 @@
     "plex": {
         "streams": "Transmissions actives",
         "albums": "Àlbums",
-        "movies": "Movies",
+        "movies": "Pel·lícules",
         "tv": "Sèries"
     },
     "sabnzbd": {
-        "rate": "Rate",
+        "rate": "Taxa",
         "queue": "Cua",
         "timeleft": "Temps restant"
     },
     "rutorrent": {
         "active": "Actiu",
-        "upload": "Upload",
-        "download": "Download"
+        "upload": "Pujada",
+        "download": "Baixada"
     },
     "transmission": {
-        "download": "Download",
-        "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "download": "Baixada",
+        "upload": "Pujada",
+        "leech": "Sangonera",
+        "seed": "Sembrat"
     },
     "qbittorrent": {
-        "download": "Download",
-        "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "download": "Baixada",
+        "upload": "Pujada",
+        "leech": "Sangonera",
+        "seed": "Sembrat",
+        "complete": "Completat"
+    },
+    "qui": {
+        "leech": "Sangonera",
+        "download": "Baixada",
+        "seed": "Sembrat",
+        "upload": "Pujada",
+        "total": "Total",
+        "errored": "Errors",
+        "ratio": "Ràtio",
+        "freeSpace": "Lliure"
     },
     "qnap": {
         "cpuUsage": "Ús de CPU",
@@ -223,44 +285,44 @@
         "invalid": "No vàlid"
     },
     "deluge": {
-        "download": "Download",
-        "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "download": "Baixada",
+        "upload": "Pujada",
+        "leech": "Sangonera",
+        "seed": "Sembrat"
     },
     "develancacheui": {
         "cachehitbytes": "Bytes trobats a la memòria cau",
         "cachemissbytes": "Bytes no trobats a la memòria cau"
     },
     "downloadstation": {
-        "download": "Download",
-        "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "download": "Baixada",
+        "upload": "Pujada",
+        "leech": "Sangonera",
+        "seed": "Sembrat"
     },
     "sonarr": {
-        "wanted": "Volgut",
+        "wanted": "Pendents",
         "queued": "En cua",
-        "series": "Series",
-        "queue": "Queue",
-        "unknown": "Unknown"
+        "series": "Sèries",
+        "queue": "Cua",
+        "unknown": "Desconegut"
     },
     "radarr": {
-        "wanted": "Wanted",
+        "wanted": "Pendents",
         "missing": "Falten",
-        "queued": "Queued",
-        "movies": "Movies",
-        "queue": "Queue",
-        "unknown": "Unknown"
+        "queued": "En cua",
+        "movies": "Pel·lícules",
+        "queue": "Cua",
+        "unknown": "Desconegut"
     },
     "lidarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
+        "wanted": "Pendents",
+        "queued": "En cua",
         "artists": "Artistes"
     },
     "readarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
+        "wanted": "Pendents",
+        "queued": "En cua",
         "books": "Llibres"
     },
     "bazarr": {
@@ -272,21 +334,17 @@
         "approved": "Aprovat",
         "available": "Disponible"
     },
-    "jellyseerr": {
-        "pending": "Pending",
-        "approved": "Approved",
-        "available": "Available",
-        "issues": "Open Issues"
-    },
-    "overseerr": {
-        "pending": "Pending",
+    "seerr": {
+        "pending": "Pendent",
+        "approved": "Aprovat",
+        "available": "Disponible",
+        "completed": "Completat",
         "processing": "Processant",
-        "approved": "Approved",
-        "available": "Available"
+        "issues": "Incidències"
     },
     "netalertx": {
         "total": "Total",
-        "connected": "Connected",
+        "connected": "Connectat",
         "new_devices": "Nous dispositius",
         "down_alerts": "Alertes de caigudes"
     },
@@ -297,26 +355,29 @@
         "gravity": "Gravetat"
     },
     "adguard": {
-        "queries": "Queries",
-        "blocked": "Blocked",
+        "queries": "Consultes",
+        "blocked": "Bloquejat",
         "filtered": "Filtrat",
         "latency": "Latència"
     },
     "speedtest": {
-        "upload": "Upload",
-        "download": "Download",
-        "ping": "Ping"
+        "upload": "Pujada",
+        "download": "Baixada",
+        "ping": "Latència"
     },
     "portainer": {
-        "running": "Running",
+        "running": "En execució",
         "stopped": "Aturat",
-        "total": "Total"
+        "total": "Total",
+        "applications": "Aplicacions",
+        "services": "Serveis",
+        "namespaces": "Espais de noms"
     },
     "suwayomi": {
-        "download": "Downloaded",
+        "download": "Descarregat",
         "nondownload": "No descarregat",
-        "read": "Read",
-        "unread": "Unread",
+        "read": "Llegits",
+        "unread": "No llegits",
         "downloadedread": "Descarregat i llegit",
         "downloadedunread": "Descarregat i per llegir",
         "nondownloadedread": "No descarregat i llegit",
@@ -326,6 +387,16 @@
         "address": "Adreça",
         "expires": "Caduca",
         "never": "Mai",
+        "user": "Usuari",
+        "hostname": "Nom d'hoste",
+        "name": "Nom",
+        "client_version": "Versió de client",
+        "os": "OS",
+        "created": "Creat",
+        "authorized": "Autoritzat",
+        "is_external": "És extern",
+        "update_available": "Actualització disponible",
+        "tags": "Etiquetes",
         "last_seen": "Vist per darrer cop",
         "now": "Ara",
         "years": "{{number}}a",
@@ -334,10 +405,12 @@
         "hours": "{{number}}h",
         "minutes": "{{number}}m",
         "seconds": "{{number}}s",
-        "ago": "Fa {{value}}"
+        "ago": "Fa {{value}}",
+        "true": "Sí",
+        "false": "No"
     },
     "technitium": {
-        "totalQueries": "Queries",
+        "totalQueries": "Consultes",
         "totalNoError": "Èxits",
         "totalServerFailure": "Fallades",
         "totalNxDomain": "Dominis NX",
@@ -345,12 +418,12 @@
         "totalAuthoritative": "Autoritatiu",
         "totalRecursive": "Recursiu",
         "totalCached": "A la memòria cau",
-        "totalBlocked": "Blocked",
+        "totalBlocked": "Bloquejats",
         "totalDropped": "Abandonat",
         "totalClients": "Clients"
     },
     "tdarr": {
-        "queue": "Queue",
+        "queue": "Cua",
         "processed": "Processat",
         "errored": "Error",
         "saved": "Estalviat"
@@ -361,13 +434,13 @@
         "middleware": "Intermediari"
     },
     "trilium": {
-        "version": "Version",
+        "version": "Versió",
         "notesCount": "Notes",
-        "dbSize": "Database Size",
-        "unknown": "Unknown"
+        "dbSize": "Tamany de la base de dades",
+        "unknown": "Desconegut"
     },
     "navidrome": {
-        "nothing_streaming": "No Active Streams",
+        "nothing_streaming": "Sense reproduccions actives",
         "please_wait": "Espereu si us plau"
     },
     "npm": {
@@ -390,45 +463,47 @@
     "prowlarr": {
         "enableIndexers": "Indexadors",
         "numberOfGrabs": "Captures",
-        "numberOfQueries": "Queries",
+        "numberOfQueries": "Consultes",
         "numberOfFailGrabs": "Captures fallides",
         "numberOfFailQueries": "Consultes fallides"
     },
     "jackett": {
         "configured": "Configurat",
-        "errored": "Errored"
+        "errored": "Errors"
     },
     "strelaysrv": {
         "numActiveSessions": "Sessions",
         "numConnections": "Connexions",
         "dataRelayed": "Transmès",
-        "transferRate": "Rate"
+        "transferRate": "Taxa"
     },
     "mastodon": {
-        "user_count": "Users",
+        "user_count": "Usuaris",
         "status_count": "Publicacions",
         "domain_count": "Dominis"
     },
     "medusa": {
-        "wanted": "Wanted",
-        "queued": "Queued",
-        "series": "Series"
+        "wanted": "Pendents",
+        "queued": "En cua",
+        "series": "Sèries"
     },
     "minecraft": {
         "players": "Jugadors",
         "version": "Versió",
-        "status": "Status",
-        "up": "Online",
-        "down": "Offline"
+        "status": "Estat",
+        "up": "En línia",
+        "down": "Fora de línia",
+        "latency": "Latència"
     },
     "miniflux": {
         "read": "Llegit",
-        "unread": "Unread"
+        "unread": "No llegits"
     },
     "authentik": {
-        "users": "Users",
+        "users": "Usuaris",
         "loginsLast24H": "Inicis de sessió (24h)",
-        "failedLoginsLast24H": "Errors d'inici de sessió (24h)"
+        "failedLoginsLast24H": "Errors d'inici de sessió (24h)",
+        "authorizationsLast24H": "Autentificacions (últ. 24h)"
     },
     "proxmox": {
         "mem": "MEM",
@@ -436,21 +511,26 @@
         "lxc": "LXC",
         "vms": "VMs"
     },
+    "pulse": {
+        "nodes": "Nodes",
+        "vms": "VMs",
+        "lxcs": "LXCs"
+    },
     "glances": {
         "cpu": "CPU",
-        "load": "Load",
-        "wait": "Please wait",
+        "load": "Càrrega",
+        "wait": "Si us plau espera",
         "temp": "TEMP",
         "_temp": "Temp",
         "warn": "Avís",
-        "uptime": "UP",
+        "uptime": "ACTIU",
         "total": "Total",
-        "free": "Free",
-        "used": "Used",
+        "free": "Lliure",
+        "used": "Utilitzat",
         "days": "d",
         "hours": "h",
         "crit": "Crític",
-        "read": "Read",
+        "read": "Lectura",
         "write": "Escriptura",
         "gpu": "GPU",
         "mem": "Mem",
@@ -471,57 +551,57 @@
         "1-day": "Majorment assolellat",
         "1-night": "Majorment clar",
         "2-day": "Parcialment ennuvolat",
-        "2-night": "Partly Cloudy",
+        "2-night": "Parcialment ennuvolat",
         "3-day": "Ennuvolat",
-        "3-night": "Cloudy",
+        "3-night": "Ennuvolat",
         "45-day": "Boirós",
-        "45-night": "Foggy",
-        "48-day": "Foggy",
-        "48-night": "Foggy",
+        "45-night": "Emboirat",
+        "48-day": "Boirós",
+        "48-night": "Emboirat",
         "51-day": "Ruixats lleugers",
-        "51-night": "Light Drizzle",
+        "51-night": "Plugim lleuger",
         "53-day": "Ruixat",
-        "53-night": "Drizzle",
+        "53-night": "Plugim",
         "55-day": "Ruixat intens",
-        "55-night": "Heavy Drizzle",
+        "55-night": "Plovisqueig intens",
         "56-day": "Lleuger ruixat gelat",
-        "56-night": "Light Freezing Drizzle",
+        "56-night": "Lleuger ruixat gelat",
         "57-day": "Ruixat gelat",
-        "57-night": "Freezing Drizzle",
+        "57-night": "Plugim gelat",
         "61-day": "Pluja lleugera",
-        "61-night": "Light Rain",
+        "61-night": "Pluja lleugera",
         "63-day": "Pluja",
-        "63-night": "Rain",
+        "63-night": "Pluja",
         "65-day": "Pluja intensa",
-        "65-night": "Heavy Rain",
+        "65-night": "Pluja forta",
         "66-day": "Pluja gelada",
-        "66-night": "Freezing Rain",
-        "67-day": "Freezing Rain",
-        "67-night": "Freezing Rain",
+        "66-night": "Pluja gelada",
+        "67-day": "Pluja gelada",
+        "67-night": "Pluja gelada",
         "71-day": "Neu lleugera",
-        "71-night": "Light Snow",
+        "71-night": "Nevada lleugera",
         "73-day": "Neu",
-        "73-night": "Snow",
+        "73-night": "Nevada",
         "75-day": "Neu intensa",
-        "75-night": "Heavy Snow",
+        "75-night": "Nevada forta",
         "77-day": "Neu lleugera",
-        "77-night": "Snow Grains",
+        "77-night": "Flocs de neu",
         "80-day": "Plovisqueig",
-        "80-night": "Light Showers",
+        "80-night": "Plugims suaus",
         "81-day": "Xàfecs",
-        "81-night": "Showers",
+        "81-night": "Plugims",
         "82-day": "Xàfecs intensos",
-        "82-night": "Heavy Showers",
+        "82-night": "Plugims forts",
         "85-day": "Xàfecs de neu",
-        "85-night": "Snow Showers",
-        "86-day": "Snow Showers",
-        "86-night": "Snow Showers",
+        "85-night": "Plugims amb neu",
+        "86-day": "Plugims amb neu",
+        "86-night": "Plugims amb neu",
         "95-day": "Tempesta",
-        "95-night": "Thunderstorm",
+        "95-night": "Tormenta",
         "96-day": "Tempesta amb calamarsa",
-        "96-night": "Thunderstorm With Hail",
-        "99-day": "Thunderstorm With Hail",
-        "99-night": "Thunderstorm With Hail"
+        "96-night": "Tormenta amb calamarsa",
+        "99-day": "Tormenta amb calamarsa",
+        "99-night": "Tormenta amb calamarsa"
     },
     "homebridge": {
         "available_update": "Sistema",
@@ -530,18 +610,18 @@
         "up_to_date": "Actualitzat",
         "child_bridges": "Ponts fills",
         "child_bridges_status": "{{ok}}/{{total}}",
-        "up": "Up",
-        "pending": "Pending",
-        "down": "Down",
+        "up": "En línia",
+        "pending": "Pendent",
+        "down": "Inactiu",
         "ok": "Ok"
     },
     "healthchecks": {
         "new": "Nou",
-        "up": "Up",
+        "up": "Actiu",
         "grace": "En Període de gràcia",
-        "down": "Down",
+        "down": "Inactiu",
         "paused": "En pausa",
-        "status": "Status",
+        "status": "Estat",
         "last_ping": "Últim ping",
         "never": "Sense pings"
     },
@@ -551,85 +631,85 @@
         "containers_failed": "Error"
     },
     "autobrr": {
-        "approvedPushes": "Approved",
+        "approvedPushes": "Aprovat",
         "rejectedPushes": "Rebutjat",
         "filters": "Filtres",
-        "indexers": "Indexers"
+        "indexers": "Indexadors"
     },
     "tubearchivist": {
-        "downloads": "Queue",
+        "downloads": "Cua",
         "videos": "Vídeos",
         "channels": "Canals",
         "playlists": "Llistes de reproducció"
     },
     "truenas": {
         "load": "Càrrega del sistema",
-        "uptime": "Uptime",
-        "alerts": "Alerts"
+        "uptime": "Temps actiu",
+        "alerts": "Alertes"
     },
     "pyload": {
         "speed": "Velocitat",
-        "active": "Active",
-        "queue": "Queue",
+        "active": "Actiu",
+        "queue": "Cua",
         "total": "Total"
     },
     "gluetun": {
         "public_ip": "IP Pública",
         "region": "Regió",
         "country": "País",
-        "port_forwarded": "Port Forwarded"
+        "port_forwarded": "Ports redirigits"
     },
     "hdhomerun": {
-        "channels": "Channels",
+        "channels": "Canals",
         "hd": "HD",
         "tunerCount": "Sintonitzadors",
         "channelNumber": "Canal",
         "channelNetwork": "Xarxa",
         "signalStrength": "Intensitat",
         "signalQuality": "Qualitat",
-        "symbolQuality": "Quality",
-        "networkRate": "Bitrate",
+        "symbolQuality": "Qualitat",
+        "networkRate": "Taxa de bits",
         "clientIP": "Client"
     },
     "scrutiny": {
         "passed": "Aprovat",
-        "failed": "Failed",
-        "unknown": "Unknown"
+        "failed": "Error",
+        "unknown": "Desconegut"
     },
     "paperlessngx": {
         "inbox": "Safata d'entrada",
         "total": "Total"
     },
     "pangolin": {
-        "orgs": "Orgs",
-        "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
-        "traffic": "Traffic",
-        "in": "In",
-        "out": "Out"
+        "orgs": "Organitzacions",
+        "sites": "Llocs",
+        "resources": "Recursos",
+        "targets": "Objectius",
+        "traffic": "Tràfic",
+        "in": "Dins",
+        "out": "Fora"
     },
     "peanut": {
         "battery_charge": "Càrrega de la bateria",
         "ups_load": "Càrrega del SAI",
         "ups_status": "Estat del SAI",
-        "online": "Online",
+        "online": "En línia",
         "on_battery": "En Bateria",
         "low_battery": "Bateria Baixa"
     },
     "nextdns": {
-        "wait": "Please Wait",
+        "wait": "Espereu si us plau",
         "no_devices": "No s'han rebut dades del Dispositiu"
     },
     "mikrotik": {
         "cpuLoad": "Càrrega de CPU",
         "memoryUsed": "Memoria en ús",
-        "uptime": "Uptime",
+        "uptime": "Temps en funcionament",
         "numberOfLeases": "IPs assignades"
     },
     "xteve": {
         "streams_all": "Tots els streams",
-        "streams_active": "Active Streams",
+        "streams_active": "Transmissions actives",
         "streams_xepg": "Canals XEPG"
     },
     "opendtu": {
@@ -639,7 +719,7 @@
         "limit": "Límit"
     },
     "opnsense": {
-        "cpu": "CPU Load",
+        "cpu": "Càrrega de CPU",
         "memory": "Memòria activa",
         "wanUpload": "Pujada WAN",
         "wanDownload": "Baixada WAN"
@@ -651,21 +731,21 @@
         "layers": "Capes"
     },
     "octoprint": {
-        "printer_state": "Status",
+        "printer_state": "Estat",
         "temp_tool": "Temperatura capçal",
         "temp_bed": "Temperatura llit",
         "job_completion": "Finalització"
     },
     "cloudflared": {
         "origin_ip": "IP Origen",
-        "status": "Status"
+        "status": "Estat"
     },
     "pfsense": {
         "load": "Càrrega mitjana",
         "memory": "Ús Memòria",
         "wanStatus": "Estat WAN",
-        "up": "Up",
-        "down": "Down",
+        "up": "Actiu",
+        "down": "Inactiu",
         "temp": "Temp",
         "disk": "Ús Disc",
         "wanIP": "IP WAN"
@@ -677,54 +757,59 @@
         "memory_usage": "Memòria"
     },
     "immich": {
-        "users": "Users",
+        "users": "Usuaris",
         "photos": "Fotos",
-        "videos": "Videos",
+        "videos": "Vídeos",
         "storage": "Emmagatzematge"
     },
     "uptimekuma": {
         "up": "Actius",
         "down": "Caiguts",
-        "uptime": "Uptime",
+        "uptime": "Temps en funcionament",
         "incident": "Incidència",
         "m": "m"
     },
     "atsumeru": {
-        "series": "Series",
+        "series": "Sèries",
         "archives": "Arxius",
         "chapters": "Capítols",
         "categories": "Categories"
     },
     "komga": {
         "libraries": "Biblioteques",
-        "series": "Series",
-        "books": "Books"
+        "series": "Sèries",
+        "books": "Llibres"
     },
     "diskstation": {
-        "days": "Days",
-        "uptime": "Uptime",
-        "volumeAvailable": "Available"
+        "days": "Dies",
+        "uptime": "Temps en funcionament",
+        "volumeAvailable": "Disponible"
+    },
+    "dispatcharr": {
+        "channels": "Canals",
+        "streams": "Transmissions"
     },
     "mylar": {
-        "series": "Series",
-        "issues": "Problemes",
-        "wanted": "Wanted"
+        "series": "Sèries",
+        "issues": "Números",
+        "wanted": "Pendents"
     },
     "photoprism": {
-        "albums": "Albums",
-        "photos": "Photos",
-        "videos": "Videos",
+        "albums": "Àlbums",
+        "photos": "Fotos",
+        "videos": "Vídeos",
         "people": "Gent"
     },
     "fileflows": {
-        "queue": "Queue",
-        "processing": "Processing",
-        "processed": "Processed",
-        "time": "Temps"
+        "queue": "Cua",
+        "processing": "Processant",
+        "processed": "Processat",
+        "time": "Temps",
+        "failed": "Error"
     },
     "firefly": {
-        "networth": "Net Worth",
-        "budget": "Budget"
+        "networth": "Valor Net",
+        "budget": "Pressupost"
     },
     "grafana": {
         "dashboards": "Taulells",
@@ -741,11 +826,11 @@
         "numshares": "Elements compartits"
     },
     "kopia": {
-        "status": "Status",
+        "status": "Estat",
         "size": "Mida",
         "lastrun": "Darrera execució",
         "nextrun": "Següent execució",
-        "failed": "Failed"
+        "failed": "Error"
     },
     "unmanic": {
         "active_workers": "Treballadors actius",
@@ -762,21 +847,21 @@
         "targets_total": "Objectius Totals"
     },
     "gatus": {
-        "up": "Sites Up",
-        "down": "Sites Down",
-        "uptime": "Uptime"
+        "up": "Actius",
+        "down": "Caiguts",
+        "uptime": "Temps en funcionament"
     },
     "ghostfolio": {
-        "gross_percent_today": "Today",
+        "gross_percent_today": "Avui",
         "gross_percent_1y": "Un any",
         "gross_percent_max": "Sempre",
-        "net_worth": "Net Worth"
+        "net_worth": "Valor Net"
     },
     "audiobookshelf": {
         "podcasts": "Pòdcasts",
-        "books": "Books",
+        "books": "Llibres",
         "podcastsDuration": "Durada",
-        "booksDuration": "Duration"
+        "booksDuration": "Durada"
     },
     "homeassistant": {
         "people_home": "Gent a casa",
@@ -785,54 +870,62 @@
     },
     "whatsupdocker": {
         "monitoring": "Supervisió",
-        "updates": "Updates"
+        "updates": "Actualitzacions"
     },
     "calibreweb": {
-        "books": "Books",
+        "books": "Llibres",
         "authors": "Autors",
         "categories": "Categories",
-        "series": "Series"
+        "series": "Sèries"
     },
     "booklore": {
-        "libraries": "Libraries",
-        "books": "Books",
-        "reading": "Reading",
-        "finished": "Finished"
+        "libraries": "Biblioteques",
+        "books": "Llibres",
+        "reading": "Llegint",
+        "finished": "Acabats"
+    },
+    "bookorbit": {
+        "books": "Llibres",
+        "authors": "Autors",
+        "series": "Sèries",
+        "storage": "Emmagatzematge",
+        "reading": "Llegint",
+        "finished": "Acabats"
     },
     "jdownloader": {
-        "downloadCount": "Queue",
-        "downloadBytesRemaining": "Remaining",
-        "downloadTotalBytes": "Size",
-        "downloadSpeed": "Speed"
+        "downloadCount": "Cua",
+        "downloadBytesRemaining": "Restant",
+        "downloadTotalBytes": "Mida",
+        "downloadSpeed": "Velocitat"
     },
     "kavita": {
-        "seriesCount": "Series",
-        "totalFiles": "Files"
+        "seriesCount": "Sèries",
+        "totalFiles": "Fitxers"
     },
     "azuredevops": {
         "result": "Resultat",
-        "status": "Status",
+        "status": "Estat",
         "buildId": "Id de compilació",
         "succeeded": "Amb èxit",
         "notStarted": "No Iniciat",
-        "failed": "Failed",
+        "failed": "Error",
         "canceled": "Cancel·lat",
         "inProgress": "En curs",
         "totalPrs": "PRs Totals",
         "myPrs": "Les meves PRs",
-        "approved": "Approved"
+        "approved": "Aprovat"
     },
     "gamedig": {
-        "status": "Status",
-        "online": "Online",
-        "offline": "Offline",
+        "status": "Estat",
+        "online": "En línia",
+        "offline": "Desconnectat",
         "name": "Nom",
         "map": "Mapa",
         "currentPlayers": "Jugadors actuals",
-        "players": "Players",
+        "players": "Jugadors",
         "maxPlayers": "Màxim de jugadors",
         "bots": "Bots",
-        "ping": "Ping"
+        "ping": "Latència"
     },
     "urbackup": {
         "ok": "Ok",
@@ -842,39 +935,39 @@
     },
     "mealie": {
         "recipes": "Receptes",
-        "users": "Users",
+        "users": "Usuaris",
         "categories": "Categories",
         "tags": "Etiquetes"
     },
     "openmediavault": {
         "downloading": "Descarregant",
         "total": "Total",
-        "running": "Running",
-        "stopped": "Stopped",
-        "passed": "Passed",
-        "failed": "Failed"
+        "running": "En execució",
+        "stopped": "Aturat",
+        "passed": "Aprovat",
+        "failed": "Error"
     },
     "openwrt": {
-        "uptime": "Uptime",
+        "uptime": "Temps actiu",
         "cpuLoad": "Càrrega mitjana de CPU (5min)",
-        "up": "Up",
-        "down": "Down",
+        "up": "En línia",
+        "down": "Desconnectat",
         "bytesTx": "Enviat",
-        "bytesRx": "Received"
+        "bytesRx": "Rebut"
     },
     "uptimerobot": {
-        "status": "Status",
-        "uptime": "Uptime",
+        "status": "Estat",
+        "uptime": "Temps actiu",
         "lastDown": "Darrera Inactivitat",
         "downDuration": "Duració d'Inactivitat",
-        "sitesUp": "Sites Up",
-        "sitesDown": "Sites Down",
-        "paused": "Paused",
+        "sitesUp": "Pàgines actives",
+        "sitesDown": "Pàgines inactives",
+        "paused": "Pausat",
         "notyetchecked": "Sense verificar",
-        "up": "Up",
+        "up": "En línia",
         "seemsdown": "Sembla caigut",
-        "down": "Down",
-        "unknown": "Unknown"
+        "down": "Desconnectat",
+        "unknown": "Desconegut"
     },
     "calendar": {
         "inCinemas": "En cines",
@@ -882,7 +975,7 @@
         "digitalRelease": "Estrena digital",
         "noEventsToday": "Cap esdeveniment per avui!",
         "noEventsFound": "No s'han trobat esdeveniments",
-        "errorWhenLoadingData": "Error when loading calendar data"
+        "errorWhenLoadingData": "Error carregant dades del calendari"
     },
     "romm": {
         "platforms": "Plataformes",
@@ -893,26 +986,55 @@
         "totalfilesize": "Tamany total"
     },
     "mailcow": {
-        "domains": "Domains",
+        "domains": "Dominis",
         "mailboxes": "Bústies",
         "mails": "Correus",
-        "storage": "Storage"
+        "storage": "Emmagatzematge"
+    },
+    "maintainerr": {
+        "itemsHandled": "Items gestionats",
+        "episodesHandled": "Episodis gestionats",
+        "moviesHandled": "Pel·lícules gestionades",
+        "showsHandled": "Sèries gestionades",
+        "seasonsHandled": "Temporades gestionades",
+        "reclaimable": "Reclamable",
+        "movieReclaimable": "Pel·lícula reclamable",
+        "showReclaimable": "Sèrie reclamable",
+        "totalCapacity": "Capacitat total"
+    },
+    "netbird": {
+        "online": "Parells en línia",
+        "users": "Usuaris",
+        "login_expired": "Sessió caducada"
     },
     "netdata": {
         "warnings": "Avisos",
         "criticals": "Crítics"
     },
+    "ntfy": {
+        "title": "Títol",
+        "priority": "Prioritat",
+        "lastReceived": "Rebut per últim cop",
+        "message": "Missatge",
+        "tags": "Etiquetes",
+        "none": "Cap",
+        "min": "Min",
+        "low": "Baix",
+        "default": "Per defecte",
+        "high": "Alt",
+        "urgent": "Urgent"
+    },
     "plantit": {
         "events": "Esdeveniments",
         "plants": "Plantes",
-        "photos": "Photos",
+        "photos": "Fotos",
         "species": "Espècies"
     },
     "gitea": {
         "notifications": "Notificacions",
-        "issues": "Issues",
+        "issues": "Incidències",
         "pulls": "Sol·licitud de Canvis",
-        "repositories": "Repositories"
+        "repositories": "Repositoris"
     },
     "stash": {
         "scenes": "Escenes",
@@ -926,13 +1048,13 @@
         "galleries": "Biblioteques",
         "performers": "Intèrprets",
         "studios": "Estudis",
-        "movies": "Movies",
-        "tags": "Tags",
+        "movies": "Pel·lícules",
+        "tags": "Etiquetes",
         "oCount": "O Count"
     },
     "tandoor": {
-        "users": "Users",
-        "recipes": "Recipes",
+        "users": "Usuaris",
+        "recipes": "Receptes",
         "keywords": "Paraules claus"
     },
     "homebox": {
@@ -940,17 +1062,17 @@
         "totalWithWarranty": "Amb Garantia",
         "locations": "Ubicacions",
         "labels": "Etiquetes",
-        "users": "Users",
+        "users": "Usuaris",
         "totalValue": "Valor total"
     },
     "crowdsec": {
-        "alerts": "Alerts",
+        "alerts": "Alertes",
         "bans": "Prohibicions"
     },
     "wgeasy": {
-        "connected": "Connected",
-        "enabled": "Enabled",
-        "disabled": "Disabled",
+        "connected": "Connectat",
+        "enabled": "Habilitat",
+        "disabled": "Deshabilitat",
         "total": "Total"
     },
     "swagdashboard": {
@@ -960,9 +1082,9 @@
         "banned": "Bloquejat"
     },
     "myspeed": {
-        "ping": "Ping",
-        "download": "Download",
-        "upload": "Upload"
+        "ping": "Latència",
+        "download": "Baixada",
+        "upload": "Pujada"
     },
     "stocks": {
         "stocks": "Accions",
@@ -973,17 +1095,17 @@
     },
     "frigate": {
         "cameras": "Càmeres",
-        "uptime": "Uptime",
-        "version": "Version"
+        "uptime": "Temps en funcionament",
+        "version": "Versió"
     },
     "linkwarden": {
         "links": "Enllaços",
         "collections": "Col·leccions",
-        "tags": "Tags"
+        "tags": "Etiquetes"
     },
     "zabbix": {
         "unclassified": "No classificat",
-        "information": "Information",
+        "information": "Informació",
         "warning": "Avís",
         "average": "Mitjana",
         "high": "Alt",
@@ -1004,137 +1126,186 @@
         "tasksInProgress": "Tasques en marxa"
     },
     "headscale": {
-        "name": "Name",
-        "address": "Address",
-        "last_seen": "Last Seen",
-        "status": "Status",
-        "online": "Online",
-        "offline": "Offline"
+        "name": "Nom",
+        "address": "Adreça",
+        "last_seen": "Vist per darrera vegada",
+        "status": "Estat",
+        "online": "En línia",
+        "offline": "Desconnectat"
     },
     "beszel": {
-        "name": "Name",
+        "name": "Nom",
         "systems": "Sistemes",
-        "up": "Up",
-        "down": "Down",
-        "paused": "Paused",
-        "pending": "Pending",
-        "status": "Status",
-        "updated": "Updated",
+        "up": "Actiu",
+        "down": "Inactiu",
+        "paused": "Pausat",
+        "pending": "Pendent",
+        "status": "Estat",
+        "updated": "Actualitzat",
         "cpu": "CPU",
         "memory": "MEM",
         "disk": "Disc",
-        "network": "XARXA"
+        "network": "XARXA",
+        "temp": "Temp",
+        "load": "Càrrega",
+        "gpu": "GPU",
+        "uptime": "Temps en funcionament",
+        "services": "Serveis",
+        "updates": "Actualitzacions",
+        "battery": "Bateria",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Apps",
         "synced": "Sincronitzats",
         "outOfSync": "Dessincronitzats",
-        "healthy": "Healthy",
+        "healthy": "Sa",
         "degraded": "Degradats",
         "progressing": "Progressant",
-        "missing": "Missing",
+        "missing": "Falten",
         "suspended": "Suspesos"
     },
     "spoolman": {
-        "loading": "Loading"
+        "loading": "Carregant"
     },
     "gitlab": {
         "groups": "Grups",
-        "issues": "Issues",
+        "issues": "Incidències",
         "merges": "Merge Requests",
         "projects": "Projectes"
     },
     "apcups": {
-        "status": "Status",
-        "load": "Load",
-        "bcharge": "Battery Charge",
-        "timeleft": "Time Left"
+        "status": "Estat",
+        "load": "Càrrega",
+        "bcharge": "Càrrega de la bateria",
+        "timeleft": "Temps restant"
     },
     "karakeep": {
-        "bookmarks": "Bookmarks",
-        "favorites": "Favorites",
-        "archived": "Archived",
-        "highlights": "Highlights",
-        "lists": "Lists",
-        "tags": "Tags"
+        "bookmarks": "Marcadors",
+        "favorites": "Preferits",
+        "archived": "Arxivats",
+        "highlights": "Destacats",
+        "lists": "Llistes",
+        "tags": "Etiquetes"
     },
     "slskd": {
-        "slskStatus": "Network",
-        "connected": "Connected",
-        "disconnected": "Disconnected",
-        "updateStatus": "Update",
-        "update_yes": "Available",
-        "update_no": "Up to Date",
-        "downloads": "Downloads",
-        "uploads": "Uploads",
-        "sharedFiles": "Files"
+        "slskStatus": "Xarxa",
+        "connected": "Connectat",
+        "disconnected": "Desconnectat",
+        "updateStatus": "Actualitza",
+        "update_yes": "Disponible",
+        "update_no": "Actualitzat",
+        "downloads": "Descàrregues",
+        "uploads": "Pujades",
+        "sharedFiles": "Fitxers"
     },
     "jellystat": {
-        "songs": "Songs",
-        "movies": "Movies",
-        "episodes": "Episodes",
-        "other": "Other"
+        "songs": "Cançons",
+        "movies": "Pel·lícules",
+        "episodes": "Episodis",
+        "other": "Altres"
     },
     "checkmk": {
-        "serviceErrors": "Service issues",
-        "hostErrors": "Host issues"
+        "serviceErrors": "Errors de servei",
+        "hostErrors": "Errors de l'hoste"
     },
     "komodo": {
         "total": "Total",
-        "running": "Running",
-        "stopped": "Stopped",
-        "down": "Down",
-        "unhealthy": "Unhealthy",
-        "unknown": "Unknown",
-        "servers": "Servers",
+        "running": "En execució",
+        "stopped": "Aturat",
+        "down": "Fora de servei",
+        "unhealthy": "No saludable",
+        "unknown": "Desconegut",
+        "servers": "Servidors",
         "stacks": "Stacks",
-        "containers": "Containers"
+        "containers": "Contenidors"
     },
     "filebrowser": {
-        "available": "Available",
-        "used": "Used",
+        "available": "Disponible",
+        "used": "Utilitzat",
         "total": "Total"
     },
     "wallos": {
-        "activeSubscriptions": "Subscriptions",
-        "thisMonthlyCost": "This Month",
-        "nextMonthlyCost": "Next Month",
-        "previousMonthlyCost": "Prev. Month",
-        "nextRenewingSubscription": "Next Payment"
+        "activeSubscriptions": "Subscripcions",
+        "thisMonthlyCost": "Aquest mes",
+        "nextMonthlyCost": "Mes que ve",
+        "previousMonthlyCost": "Mes passat",
+        "nextRenewingSubscription": "Proper pagament"
     },
     "unraid": {
-        "STARTED": "Started",
-        "STOPPED": "Stopped",
-        "NEW_ARRAY": "New Array",
-        "RECON_DISK": "Reconstructing Disk",
-        "DISABLE_DISK": "Disk Disabled",
-        "SWAP_DSBL": "Swap Disable",
-        "INVALID_EXPANSION": "Invalid Expansion",
-        "PARITY_NOT_BIGGEST": "Parity Not Biggest",
-        "TOO_MANY_MISSING_DISKS": "Too Many Missing Disks",
-        "NEW_DISK_TOO_SMALL": "New Disk Too Small",
-        "NO_DATA_DISKS": "No Data Disks",
-        "notifications": "Notifications",
-        "status": "Status",
+        "STARTED": "Iniciat",
+        "STOPPED": "Aturat",
+        "NEW_ARRAY": "Nou array",
+        "RECON_DISK": "Reconstruint disc",
+        "DISABLE_DISK": "Disc desactivat",
+        "SWAP_DSBL": "Swap desactivat",
+        "INVALID_EXPANSION": "Expansió invàlida",
+        "PARITY_NOT_BIGGEST": "Paritat no del més gran",
+        "TOO_MANY_MISSING_DISKS": "Falten masses discs",
+        "NEW_DISK_TOO_SMALL": "Nou disc massa petit",
+        "NO_DATA_DISKS": "Sense discs de dades",
+        "notifications": "Notificacions",
+        "status": "Estat",
         "cpu": "CPU",
-        "memoryUsed": "Memory Used",
-        "memoryAvailable": "Memory Available",
-        "arrayUsed": "Array Used",
-        "arrayFree": "Array Free",
-        "poolUsed": "{{pool}} Used",
-        "poolFree": "{{pool}} Free"
+        "memoryUsed": "Memòria emprada",
+        "memoryAvailable": "Memòria disponible",
+        "arrayUsed": "Array en ús",
+        "arrayFree": "Array lliure",
+        "poolUsed": "{{pool}} en ús",
+        "poolFree": "{{pool}} lliure"
     },
     "backrest": {
         "num_plans": "Plans",
-        "num_success_30": "Successes",
-        "num_failure_30": "Failures",
-        "num_success_latest": "Succeeding",
-        "num_failure_latest": "Failing",
-        "bytes_added_30": "Bytes Added"
+        "num_success_30": "Èxits",
+        "num_failure_30": "Fallades",
+        "num_success_latest": "Triomfant",
+        "num_failure_latest": "Fallant",
+        "bytes_added_30": "Bytes afegits"
     },
     "yourspotify": {
-        "songs": "Songs",
-        "time": "Time",
-        "artists": "Artists"
+        "songs": "Cançons",
+        "time": "Temps",
+        "artists": "Artistes"
+    },
+    "arcane": {
+        "containers": "Contenidors",
+        "images": "Imatges",
+        "image_updates": "Actualitzacions d'imatges",
+        "images_unused": "Sense utilitzar",
+        "environment_required": "ID d'entorn requerit"
+    },
+    "dockhand": {
+        "running": "En execució",
+        "stopped": "Aturats",
+        "cpu": "CPU",
+        "memory": "Memòria",
+        "images": "Imatges",
+        "volumes": "Volums",
+        "events_today": "Esdeveniments avui",
+        "pending_updates": "Actualitzacions pendents",
+        "stacks": "Stacks",
+        "paused": "Pausats",
+        "total": "Total",
+        "environment_not_found": "Entorn no trobat"
+    },
+    "sparkyfitness": {
+        "eaten": "Menjat",
+        "burned": "Cremat",
+        "remaining": "Restant",
+        "steps": "Passes"
+    },
+    "syncthing": {
+        "connected": "Connectat",
+        "synced": "Sincronitzat",
+        "errors": "Errors",
+        "storage": "Emmagatzematge"
+    },
+    "sportarr": {
+        "wanted": "Pendents",
+        "queued": "En cua",
+        "leagues": "Lligues"
+    },
+    "feed": {
+        "noItems": "Sense elements"
     }
 }

@@ -20,6 +20,18 @@
         "minutes": "m",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Wyloguj się",
+        "loginRequired": "Wymagany login",
+        "loginDescription": "Zaloguj się, aby wyświetlić panel nawigacyjny.",
+        "signIn": "Zaloguj się",
+        "password": "Hasło",
+        "loginVia": "Zaloguj przez {{provider}}",
+        "redirecting": "Przekierowanie do {{provider}}",
+        "invalidPassword": "Błędne hasło. Spróbuj ponownie.",
+        "authenticationError": "Błąd uwierzytelnienia",
+        "authenticationErrorDescription": "Auth jest wyłączony lub nieprawidłowo skonfigurowany."
+    },
     "widget": {
         "missing_type": "Brakujący typ widżetu: {{type}}",
         "api_error": "Błąd API",
@@ -36,7 +48,9 @@
         "wait": "Proszę czekać"
     },
     "search": {
-        "placeholder": "Szukaj…"
+        "placeholder": "Szukaj…",
+        "provider": "Wyszukiwarka: {{name}}",
+        "select_provider": "Wybierz wyszukiwarkę"
     },
     "resources": {
         "cpu": "Procesor",
@@ -66,6 +80,20 @@
         "wait": "Proszę czekać",
         "empty_data": "Status podsystemu nieznany"
     },
+    "unifi_drive": {
+        "healthy": "Zdrowy",
+        "degraded": "Zdegradowany",
+        "no_data": "Brak danych o miejscu przechowywania"
+    },
+    "duplicati": {
+        "jobs": "Zadania",
+        "stored": "Przechowywane",
+        "lastBackup": "Ostatnie uruchomienie",
+        "nextRun": "Następne uruchomienie",
+        "running": "Działające",
+        "warnings": "Ostrzeżenia",
+        "errors": "Błędy"
+    },
     "docker": {
         "rx": "Rx",
         "tx": "Tx",
@@ -80,7 +108,12 @@
         "unhealthy": "Niezdrowy",
         "not_found": "Nie znaleziono",
         "exited": "Zakończony",
-        "partial": "Częściowy"
+        "partial": "Częściowy",
+        "created": "Utworzony",
+        "paused": "Wstrzymany",
+        "restarting": "Ponowne uruchamianie",
+        "removing": "Usuwanie",
+        "dead": "Martwy"
     },
     "ping": {
         "error": "Błąd",
@@ -106,6 +139,17 @@
         "series": "Seriale",
         "episodes": "Odcinki",
         "songs": "Piosenki"
+    },
+    "jellyfin": {
+        "playing": "Odtwarza",
+        "transcoding": "Transkoduje",
+        "bitrate": "Bitrate",
+        "no_active": "Brak aktywnych strumieni",
+        "movies": "Filmy",
+        "series": "Seriale",
+        "episodes": "Odcinki",
+        "songs": "Piosenki",
+        "albums": "Albumy"
     },
     "esphome": {
         "offline": "Offline",
@@ -174,6 +218,13 @@
         "no_active": "Brak aktywnych strumieni",
         "plex_connection_error": "Sprawdź połączenie z Plex"
     },
+    "tracearr": {
+        "no_active": "Brak aktywnych strumieni",
+        "streams": "Strumienie",
+        "transcodes": "Transkodowania",
+        "directplay": "Odtwarzanie bezpośrednie",
+        "bitrate": "Bitrate"
+    },
     "omada": {
         "connectedAp": "Połączone punkty dostępowe",
         "activeUser": "Aktywne urządzenia",
@@ -212,7 +263,18 @@
         "download": "Pobieranie",
         "upload": "Wysyłanie",
         "leech": "Leech",
-        "seed": "Seed"
+        "seed": "Seed",
+        "complete": "Ukończone"
+    },
+    "qui": {
+        "leech": "Leech",
+        "download": "Pobieranie",
+        "seed": "Seed",
+        "upload": "Wysyłanie",
+        "total": "Razem",
+        "errored": "Z błędami",
+        "ratio": "Ratio",
+        "freeSpace": "Wolne"
     },
     "qnap": {
         "cpuUsage": "Użycie CPU",
@@ -272,17 +334,13 @@
         "approved": "Zaakceptowane",
         "available": "Dostępne"
     },
-    "jellyseerr": {
+    "seerr": {
         "pending": "Oczekujące",
         "approved": "Zaakceptowane",
         "available": "Dostępne",
-        "issues": "Otwarte zgłoszenia"
-    },
-    "overseerr": {
-        "pending": "Oczekujące",
+        "completed": "Ukończone",
         "processing": "Przetwarzane",
-        "approved": "Zaakceptowane",
-        "available": "Dostępne"
+        "issues": "Otwarte zgłoszenia"
     },
     "netalertx": {
         "total": "Razem",
@@ -310,7 +368,10 @@
     "portainer": {
         "running": "Działa",
         "stopped": "Zatrzymane",
-        "total": "Razem"
+        "total": "Razem",
+        "applications": "Aplikacje",
+        "services": "Usługi",
+        "namespaces": "Przestrzenie nazw"
     },
     "suwayomi": {
         "download": "Pobrano",
@@ -326,6 +387,16 @@
         "address": "Adres",
         "expires": "Wygasa za",
         "never": "Nigdy",
+        "user": "Użytkownik",
+        "hostname": "Host",
+        "name": "Nazwa",
+        "client_version": "Wersja klienta",
+        "os": "System operacyjny",
+        "created": "Utworzony",
+        "authorized": "Autoryzowany",
+        "is_external": "Jest zewnętrzny",
+        "update_available": "Dostępna aktualizacja",
+        "tags": "Tagi",
         "last_seen": "Ostatnio dostępny",
         "now": "Teraz",
         "years": "{{number}}rok/lat",
@@ -334,7 +405,9 @@
         "hours": "{{number}}godzin",
         "minutes": "{{number}}miesięcy",
         "seconds": "{{number}}sekund",
-        "ago": "{{value}} temu"
+        "ago": "{{value}} temu",
+        "true": "Tak",
+        "false": "Nie"
     },
     "technitium": {
         "totalQueries": "Zapytania",
@@ -419,7 +492,8 @@
         "version": "Wersja",
         "status": "Status",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Opóźnienie"
     },
     "miniflux": {
         "read": "Przeczytane",
@@ -428,13 +502,19 @@
     "authentik": {
         "users": "Użytkownicy",
         "loginsLast24H": "Logowania (24h)",
-        "failedLoginsLast24H": "Nieudane logowania (24h)"
+        "failedLoginsLast24H": "Nieudane logowania (24h)",
+        "authorizationsLast24H": "Uwierzytelnienia (24h)"
     },
     "proxmox": {
         "mem": "RAM",
         "cpu": "Procesor",
         "lxc": "Kontenery LXC",
         "vms": "Maszyn wirtualnych"
+    },
+    "pulse": {
+        "nodes": "Węzły",
+        "vms": "Maszyny",
+        "lxcs": "Kontenery LXC"
     },
     "glances": {
         "cpu": "Procesor",
@@ -705,6 +785,10 @@
         "uptime": "Czas działania",
         "volumeAvailable": "Dostępne"
     },
+    "dispatcharr": {
+        "channels": "Kanały",
+        "streams": "Strumienie"
+    },
     "mylar": {
         "series": "Seriale",
         "issues": "Zgłoszenia",
@@ -720,7 +804,8 @@
         "queue": "W kolejce",
         "processing": "Przetwarzane",
         "processed": "Przetworzone",
-        "time": "Czas"
+        "time": "Czas",
+        "failed": "Niepowodzenie"
     },
     "firefly": {
         "networth": "Wartość netto",
@@ -794,10 +879,18 @@
         "series": "Serie"
     },
     "booklore": {
-        "libraries": "Libraries",
-        "books": "Books",
-        "reading": "Reading",
-        "finished": "Finished"
+        "libraries": "Biblioteki",
+        "books": "Książki",
+        "reading": "Czytane",
+        "finished": "Skończone"
+    },
+    "bookorbit": {
+        "books": "Książki",
+        "authors": "Autorzy",
+        "series": "Serie",
+        "storage": "Pamięć",
+        "reading": "Czytane",
+        "finished": "Skończone"
     },
     "jdownloader": {
         "downloadCount": "W kolejce",
@@ -898,9 +991,38 @@
         "mails": "Poczta",
         "storage": "Pamięć"
     },
+    "maintainerr": {
+        "itemsHandled": "Obsługiwane elementy",
+        "episodesHandled": "Obsługiwane odcinki",
+        "moviesHandled": "Obsługiwane filmy",
+        "showsHandled": "Obsługiwane seriale",
+        "seasonsHandled": "Obsługiwane sezony",
+        "reclaimable": "Odzyskiwalne",
+        "movieReclaimable": "Odzyskiwalne z filmów",
+        "showReclaimable": "Odzyskiwalne z seriali",
+        "totalCapacity": "Całkowita pojemność"
+    },
+    "netbird": {
+        "online": "Peery online",
+        "users": "Użytkownicy",
+        "login_expired": "Logowanie wygasło"
+    },
     "netdata": {
         "warnings": "Ostrzeżenia",
         "criticals": "Krytyczny"
+    },
+    "ntfy": {
+        "title": "Tytuł",
+        "priority": "Priorytet",
+        "lastReceived": "Ostatnio odebrane",
+        "message": "Wiadomość",
+        "tags": "Tagi",
+        "none": "Brak",
+        "min": "Min",
+        "low": "Niski",
+        "default": "Domyślny",
+        "high": "Wysoki",
+        "urgent": "Pilny"
     },
     "plantit": {
         "events": "Wydarzenia",
@@ -1023,7 +1145,15 @@
         "cpu": "Procesor",
         "memory": "PAM",
         "disk": "Dysk",
-        "network": "NET"
+        "network": "NET",
+        "temp": "Temperatura",
+        "load": "Obciążenie",
+        "gpu": "GPU",
+        "uptime": "Czas pracy",
+        "services": "Usługi",
+        "updates": "Aktualizacje",
+        "battery": "Bateria",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Aplikacje",
@@ -1136,5 +1266,46 @@
         "songs": "Piosenki",
         "time": "Czas",
         "artists": "Wykonawcy"
+    },
+    "arcane": {
+        "containers": "Kontenery",
+        "images": "Obrazy",
+        "image_updates": "Aktualizacje obrazów",
+        "images_unused": "Nieużywane",
+        "environment_required": "Wymagane ID środowiska"
+    },
+    "dockhand": {
+        "running": "Działające",
+        "stopped": "Zatrzymane",
+        "cpu": "CPU",
+        "memory": "Pamięć",
+        "images": "Obrazy",
+        "volumes": "Woluminy",
+        "events_today": "Zdarzenia dzisiaj",
+        "pending_updates": "Oczekujące aktualizacje",
+        "stacks": "Stosy",
+        "paused": "Wstrzymane",
+        "total": "Razem",
+        "environment_not_found": "Środowisko nie znalezione"
+    },
+    "sparkyfitness": {
+        "eaten": "Zjedzone",
+        "burned": "Spalone",
+        "remaining": "Pozostało",
+        "steps": "Kroki"
+    },
+    "syncthing": {
+        "connected": "Połączonych",
+        "synced": "Zsynchronizowane",
+        "errors": "Błędy",
+        "storage": "Pamięć"
+    },
+    "sportarr": {
+        "wanted": "Poszukiwane",
+        "queued": "W kolejce",
+        "leagues": "Ligi"
+    },
+    "feed": {
+        "noItems": "Brak elementów"
     }
 }

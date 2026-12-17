@@ -81,6 +81,10 @@ For instance, it can be utilized to roll multiple underlying deployments under o
 
 Homepage features automatic service discovery by Ingress annotations. All configuration options can be applied using typical annotation syntax, beginning with `gethomepage.dev/`.
 
+!!! danger
+
+    Discovery annotations are Homepage configuration. Users who can edit discovered resources should be trusted to configure Homepage, including widget request destinations and substitution of `HOMEPAGE_VAR_*` and `HOMEPAGE_FILE_*` values.
+
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -122,7 +126,7 @@ Use the `gethomepage.dev/pod-selector` selector to specify the pod used for the 
 
 ### Traefik IngressRoute support
 
-Homepage can also read ingresses defined using the Traefik IngressRoute custom resource definition. Due to the complex nature of Traefik routing rules, it is required for the `gethomepage.dev/href` annotation to be set:
+If enabled (with `traefik: true` in kubernetes.yaml), homepage can also read ingresses defined using the Traefik IngressRoute custom resource definition. Due to the complex nature of Traefik routing rules, it is required for the `gethomepage.dev/href` annotation to be set:
 
 ```yaml
 apiVersion: traefik.io/v1alpha1

@@ -72,7 +72,7 @@ export default async function beszelProxyHandler(req, res) {
         },
       });
 
-      const badRequest = [400, 403].includes(status);
+      const badRequest = [400, 401, 403].includes(status);
       const text = data.toString("utf-8");
       let isEmpty = false;
 
@@ -97,7 +97,6 @@ export default async function beszelProxyHandler(req, res) {
           return res.status(status).send(data);
         }
 
-        // eslint-disable-next-line no-unused-vars
         [status, , data] = await httpProxy(url, {
           method: "GET",
           headers: {

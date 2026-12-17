@@ -20,6 +20,18 @@
         "minutes": "dk",
         "seconds": "s"
     },
+    "auth": {
+        "signout": "Sign out",
+        "loginRequired": "Login Required",
+        "loginDescription": "Login to view your dashboard.",
+        "signIn": "Sign in",
+        "password": "Password",
+        "loginVia": "Login via {{provider}}",
+        "redirecting": "Redirecting to {{provider}}",
+        "invalidPassword": "Invalid password. Please try again.",
+        "authenticationError": "Authentication error",
+        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+    },
     "widget": {
         "missing_type": "Eksik Araç Türü: {{type}}",
         "api_error": "API Hatası",
@@ -36,11 +48,13 @@
         "wait": "Lütfen bekleyin"
     },
     "search": {
-        "placeholder": "Ara…"
+        "placeholder": "Ara…",
+        "provider": "Search engine: {{name}}",
+        "select_provider": "Select search engine"
     },
     "resources": {
         "cpu": "İşlemci",
-        "mem": "MEM",
+        "mem": "Bellek",
         "total": "Toplam",
         "free": "Boş",
         "used": "Kullanımda",
@@ -66,6 +80,20 @@
         "wait": "Lütfen bekleyin",
         "empty_data": "Alt sistem durumu bilinmiyor"
     },
+    "unifi_drive": {
+        "healthy": "Healthy",
+        "degraded": "Degraded",
+        "no_data": "No storage data available"
+    },
+    "duplicati": {
+        "jobs": "Jobs",
+        "stored": "Stored",
+        "lastBackup": "Last Run",
+        "nextRun": "Next Run",
+        "running": "Running",
+        "warnings": "Warnings",
+        "errors": "Errors"
+    },
     "docker": {
         "rx": "Gelen Veri",
         "tx": "Giden Veri",
@@ -80,7 +108,12 @@
         "unhealthy": "Sağlıksız",
         "not_found": "Bulunamadı",
         "exited": "Kapandı",
-        "partial": "Parçalı"
+        "partial": "Kısmi",
+        "created": "Created",
+        "paused": "Paused",
+        "restarting": "Restarting",
+        "removing": "Removing",
+        "dead": "Dead"
     },
     "ping": {
         "error": "Hata",
@@ -93,19 +126,30 @@
         "http_status": "HTTPS durumu",
         "error": "Hata",
         "response": "Yanıt",
-        "down": "Çalışmayan",
+        "down": "İndirme",
         "up": "Çalışıyor",
         "not_available": "Uygun değil"
     },
     "emby": {
         "playing": "Oynatılıyor",
         "transcoding": "Dönüştürülüyor",
-        "bitrate": "Bit Oranı",
+        "bitrate": "Bit Hızı",
         "no_active": "Etkin akış yok",
-        "movies": "Filmler",
-        "series": "Diziler",
-        "episodes": "Bölümler",
-        "songs": "Şarkılar"
+        "movies": "Film",
+        "series": "Dizi",
+        "episodes": "Bölüm",
+        "songs": "Şarkı"
+    },
+    "jellyfin": {
+        "playing": "Oynatılıyor",
+        "transcoding": "Dönüştürülüyor",
+        "bitrate": "Bit Hızı",
+        "no_active": "Aktif Yayın Yok",
+        "movies": "Film",
+        "series": "Dizi",
+        "episodes": "Bölüm",
+        "songs": "Şarkı",
+        "albums": "Albums"
     },
     "esphome": {
         "offline": "Çevrimdışı",
@@ -125,8 +169,8 @@
     "flood": {
         "download": "İndirme",
         "upload": "Yükleme",
-        "leech": "Tüketici",
-        "seed": "Sağlayıcı"
+        "leech": "İndirilen",
+        "seed": "Gönderilen"
     },
     "freshrss": {
         "subscriptions": "Abonelikler",
@@ -142,10 +186,10 @@
         "connectionStatusDisconnected": "Bağlı değil",
         "connectionStatusConnected": "Bağlı",
         "uptime": "Çalışma Süresi",
-        "maxDown": "Max. Indirme",
-        "maxUp": "Max. Gönderme",
-        "down": "Çalışmayan",
-        "up": "Çalışıyor",
+        "maxDown": "Maks. İndirme",
+        "maxUp": "Maks. Gönderme",
+        "down": "İndirme",
+        "up": "Yükleme",
         "received": "Alınan",
         "sent": "Gönderilen",
         "externalIPAddress": "Harici IP",
@@ -170,9 +214,16 @@
     "tautulli": {
         "playing": "Oynatılıyor",
         "transcoding": "Dönüştürülüyor",
-        "bitrate": "Bit Oranı",
+        "bitrate": "Bit Hızı",
         "no_active": "Etkin akış yok",
         "plex_connection_error": "Plex Bağlantısı Kontrol Ediliyor"
+    },
+    "tracearr": {
+        "no_active": "No Active Streams",
+        "streams": "Streams",
+        "transcodes": "Transcodes",
+        "directplay": "Direct Play",
+        "bitrate": "Bitrate"
     },
     "omada": {
         "connectedAp": "Bağlı AP'ler",
@@ -189,7 +240,7 @@
     "plex": {
         "streams": "Etkin akış",
         "albums": "Albümler",
-        "movies": "Filmler",
+        "movies": "Film",
         "tv": "TV Showları"
     },
     "sabnzbd": {
@@ -199,20 +250,31 @@
     },
     "rutorrent": {
         "active": "Etkin",
-        "upload": "Yükleme",
+        "upload": "Gönderme",
         "download": "İndirme"
     },
     "transmission": {
         "download": "İndirme",
-        "upload": "Yükleme",
-        "leech": "Tüketici",
-        "seed": "Sağlayıcı"
+        "upload": "Gönderme",
+        "leech": "İndirilen",
+        "seed": "Gönderilen"
     },
     "qbittorrent": {
         "download": "İndirme",
-        "upload": "Yükleme",
-        "leech": "Tüketici",
-        "seed": "Sağlayıcı"
+        "upload": "Gönderme",
+        "leech": "İndirilen",
+        "seed": "Gönderilen",
+        "complete": "Complete"
+    },
+    "qui": {
+        "leech": "Leech",
+        "download": "Download",
+        "seed": "Seed",
+        "upload": "Upload",
+        "total": "Total",
+        "errored": "Errored",
+        "ratio": "Ratio",
+        "freeSpace": "Free"
     },
     "qnap": {
         "cpuUsage": "İşlemci Kullanımı",
@@ -224,9 +286,9 @@
     },
     "deluge": {
         "download": "İndirme",
-        "upload": "Yükleme",
-        "leech": "Leech",
-        "seed": "Seed"
+        "upload": "Gönderme",
+        "leech": "İndirilen",
+        "seed": "Gönderilen"
     },
     "develancacheui": {
         "cachehitbytes": "Önbellek İsabetli Byte",
@@ -234,14 +296,14 @@
     },
     "downloadstation": {
         "download": "İndirme",
-        "upload": "Yükleme",
-        "leech": "Tüketici",
-        "seed": "Sağlayıcı"
+        "upload": "Gönderme",
+        "leech": "İndirilen",
+        "seed": "Gönderilen"
     },
     "sonarr": {
         "wanted": "İstendi",
         "queued": "Kuyrukta",
-        "series": "Seriler",
+        "series": "Diziler",
         "queue": "Kuyruk",
         "unknown": "Bilinmeyen"
     },
@@ -249,7 +311,7 @@
         "wanted": "İstendi",
         "missing": "Eksik",
         "queued": "Kuyrukta",
-        "movies": "Filmler",
+        "movies": "Film",
         "queue": "Kuyruk",
         "unknown": "Bilinmeyen"
     },
@@ -272,17 +334,13 @@
         "approved": "Onaylı",
         "available": "Kullanılabilir"
     },
-    "jellyseerr": {
+    "seerr": {
         "pending": "Bekleyen",
-        "approved": "Onaylı",
-        "available": "Uygun",
+        "approved": "Onaylanan",
+        "available": "Kullanılabilir",
+        "completed": "Tamamlanan",
+        "processing": "Processing",
         "issues": "Open Issues"
-    },
-    "overseerr": {
-        "pending": "Pending",
-        "processing": "İşleniyor",
-        "approved": "Onaylı",
-        "available": "Uygun"
     },
     "netalertx": {
         "total": "Toplam",
@@ -297,7 +355,7 @@
         "gravity": "Gravity"
     },
     "adguard": {
-        "queries": "Queries",
+        "queries": "Sorgular",
         "blocked": "Engellenen",
         "filtered": "Filtrelendi",
         "latency": "Gecikme"
@@ -310,7 +368,10 @@
     "portainer": {
         "running": "Çalışıyor",
         "stopped": "Durdu",
-        "total": "Toplam"
+        "total": "Toplam",
+        "applications": "Applications",
+        "services": "Services",
+        "namespaces": "Namespaces"
     },
     "suwayomi": {
         "download": "İndirilen",
@@ -326,6 +387,16 @@
         "address": "Adres",
         "expires": "Geciken",
         "never": "Asla",
+        "user": "User",
+        "hostname": "Hostname",
+        "name": "Name",
+        "client_version": "Client Version",
+        "os": "OS",
+        "created": "Created",
+        "authorized": "Authorized",
+        "is_external": "Is External",
+        "update_available": "Update Available",
+        "tags": "Tags",
         "last_seen": "Son Görülme",
         "now": "Şimdi",
         "years": "{{number}} Yıl",
@@ -334,7 +405,9 @@
         "hours": "{{number}} Saat",
         "minutes": "{{number}} Dakika",
         "seconds": "{{number}} Saniye",
-        "ago": "{{value}} Önce"
+        "ago": "{{value}} Önce",
+        "true": "Yes",
+        "false": "No"
     },
     "technitium": {
         "totalQueries": "Sorgular",
@@ -419,7 +492,8 @@
         "version": "Sürüm",
         "status": "Durum",
         "up": "Çevrimiçi",
-        "down": "Çevrimdışı"
+        "down": "Çevrimdışı",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Okunmuş",
@@ -428,7 +502,8 @@
     "authentik": {
         "users": "Kullanıcılar",
         "loginsLast24H": "Girişler (24 Saat)",
-        "failedLoginsLast24H": "Başarısız Girişler (24 Saat)"
+        "failedLoginsLast24H": "Başarısız Girişler (24 Saat)",
+        "authorizationsLast24H": "Auths (24h)"
     },
     "proxmox": {
         "mem": "Bellek",
@@ -436,11 +511,16 @@
         "lxc": "LXC",
         "vms": "Sanal Makineler"
     },
+    "pulse": {
+        "nodes": "Nodes",
+        "vms": "VMs",
+        "lxcs": "LXCs"
+    },
     "glances": {
         "cpu": "İşlemci",
-        "load": "Load",
+        "load": "Yük",
         "wait": "Lütfen bekleyin",
-        "temp": "TEMP",
+        "temp": "Sıcaklık",
         "_temp": "Sıcaklık",
         "warn": "Uyarı",
         "uptime": "ÇALIŞIYOR",
@@ -453,7 +533,7 @@
         "read": "Okundu",
         "write": "Yazma",
         "gpu": "GPU",
-        "mem": "Hafıza",
+        "mem": "Bellek",
         "swap": "Swap"
     },
     "quicklaunch": {
@@ -533,7 +613,7 @@
         "up": "Çalışıyor",
         "pending": "Bekleyen",
         "down": "Çalışmayan",
-        "ok": "Ok"
+        "ok": "Tamam"
     },
     "healthchecks": {
         "new": "Yeni",
@@ -588,7 +668,7 @@
         "signalStrength": "Sağlamlık",
         "signalQuality": "Kalite",
         "symbolQuality": "Kalite",
-        "networkRate": "Bit Oranı",
+        "networkRate": "Bit Hızı",
         "clientIP": "Alıcı"
     },
     "scrutiny": {
@@ -601,13 +681,13 @@
         "total": "Toplam"
     },
     "pangolin": {
-        "orgs": "Orgs",
-        "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
-        "traffic": "Traffic",
-        "in": "In",
-        "out": "Out"
+        "orgs": "Kuruluşlar",
+        "sites": "Siteler",
+        "resources": "Kaynaklar",
+        "targets": "Hedefler",
+        "traffic": "Trafik",
+        "in": "Gelen",
+        "out": "Giden"
     },
     "peanut": {
         "battery_charge": "Pil Yüzdesi",
@@ -666,7 +746,7 @@
         "wanStatus": "WAN Durumu",
         "up": "Çalışıyor",
         "down": "Çalışmayan",
-        "temp": "Temp",
+        "temp": "Sıcaklık",
         "disk": "Disk Kullanımı",
         "wanIP": "WAN IP"
     },
@@ -687,7 +767,7 @@
         "down": "Çalışmayan site",
         "uptime": "Çalışma süresi",
         "incident": "Olay",
-        "m": "m"
+        "m": "dk"
     },
     "atsumeru": {
         "series": "Diziler",
@@ -705,6 +785,10 @@
         "uptime": "Çalışma süresi",
         "volumeAvailable": "Uygun"
     },
+    "dispatcharr": {
+        "channels": "Kanallar",
+        "streams": "Akışlar"
+    },
     "mylar": {
         "series": "Diziler",
         "issues": "Sorunlar",
@@ -720,7 +804,8 @@
         "queue": "Kuyruk",
         "processing": "İşleniyor",
         "processed": "İşlendi",
-        "time": "Zaman"
+        "time": "Zaman",
+        "failed": "Failed"
     },
     "firefly": {
         "networth": "Net değer",
@@ -757,12 +842,12 @@
         "nodes": "Düğümler"
     },
     "prometheus": {
-        "targets_up": "Hedef Çalışıyor",
+        "targets_up": "Çalışan Hedef",
         "targets_down": "Çalışmayan hedef",
         "targets_total": "Toplam Hedef"
     },
     "gatus": {
-        "up": "Sites Up",
+        "up": "Çalışan Siteler",
         "down": "Çalışmayan site",
         "uptime": "Çalışma süresi"
     },
@@ -770,7 +855,7 @@
         "gross_percent_today": "Bugün",
         "gross_percent_1y": "Bir yıl",
         "gross_percent_max": "Tüm zaman",
-        "net_worth": "Net Worth"
+        "net_worth": "Net Değer"
     },
     "audiobookshelf": {
         "podcasts": "Podcast",
@@ -791,11 +876,19 @@
         "books": "Kitaplar",
         "authors": "Yazarlar",
         "categories": "Kategoriler",
-        "series": "Seriler"
+        "series": "Diziler"
     },
     "booklore": {
-        "libraries": "Libraries",
+        "libraries": "Kütüphaneler",
+        "books": "Kitaplar",
+        "reading": "Okunuyor",
+        "finished": "Bitti"
+    },
+    "bookorbit": {
         "books": "Books",
+        "authors": "Authors",
+        "series": "Series",
+        "storage": "Storage",
         "reading": "Reading",
         "finished": "Finished"
     },
@@ -806,7 +899,7 @@
         "downloadSpeed": "Hız"
     },
     "kavita": {
-        "seriesCount": "Seriler",
+        "seriesCount": "Diziler",
         "totalFiles": "Dosyalar"
     },
     "azuredevops": {
@@ -851,7 +944,7 @@
         "total": "Toplam",
         "running": "Çalışıyor",
         "stopped": "Durdu",
-        "passed": "Passed",
+        "passed": "Başarılı",
         "failed": "Başarısız"
     },
     "openwrt": {
@@ -860,7 +953,7 @@
         "up": "Çalışıyor",
         "down": "Çalışmayan",
         "bytesTx": "İletilen",
-        "bytesRx": "Received"
+        "bytesRx": "Alınan"
     },
     "uptimerobot": {
         "status": "Durum",
@@ -898,9 +991,38 @@
         "mails": "Postalar",
         "storage": "Depolama"
     },
+    "maintainerr": {
+        "itemsHandled": "Items Handled",
+        "episodesHandled": "Episodes Handled",
+        "moviesHandled": "Movies Handled",
+        "showsHandled": "Shows Handled",
+        "seasonsHandled": "Seasons Handled",
+        "reclaimable": "Reclaimable",
+        "movieReclaimable": "Movie Reclaimable",
+        "showReclaimable": "Show Reclaimable",
+        "totalCapacity": "Total Capacity"
+    },
+    "netbird": {
+        "online": "Online Peers",
+        "users": "Users",
+        "login_expired": "Login Expired"
+    },
     "netdata": {
         "warnings": "Uyarılar",
         "criticals": "Kritik"
+    },
+    "ntfy": {
+        "title": "Title",
+        "priority": "Priority",
+        "lastReceived": "Last Received",
+        "message": "Message",
+        "tags": "Tags",
+        "none": "None",
+        "min": "Min",
+        "low": "Low",
+        "default": "Default",
+        "high": "High",
+        "urgent": "Urgent"
     },
     "plantit": {
         "events": "Etkinlikler",
@@ -910,7 +1032,7 @@
     },
     "gitea": {
         "notifications": "Bildirimler",
-        "issues": "Issues",
+        "issues": "Sorunlar",
         "pulls": "Değişiklik İstekleri",
         "repositories": "Depolar"
     },
@@ -992,21 +1114,21 @@
     "lubelogger": {
         "vehicle": "Taşıt",
         "vehicles": "Taşıtlar",
-        "serviceRecords": "Service Records",
+        "serviceRecords": "Servis Kayıtları",
         "reminders": "Hatırlatıcılar",
         "nextReminder": "Sonraki hatırlatıcı",
-        "none": "None"
+        "none": "Hiçbiri"
     },
     "vikunja": {
         "projects": "Etkin projeler",
         "tasks7d": "Bitişi Bu Hafta Olan Görevler",
-        "tasksOverdue": "Overdue Tasks",
-        "tasksInProgress": "Tasks In Progress"
+        "tasksOverdue": "Gecikmiş Görevler",
+        "tasksInProgress": "Devam Eden Görevler"
     },
     "headscale": {
         "name": "Ad",
         "address": "Adres",
-        "last_seen": "Last Seen",
+        "last_seen": "Son Görülme",
         "status": "Durum",
         "online": "Çevrimiçi",
         "offline": "Çevrimdışı"
@@ -1017,21 +1139,29 @@
         "up": "Çalışıyor",
         "down": "Çalışmayan",
         "paused": "Durduruldu",
-        "pending": "Pending",
+        "pending": "Beklemede",
         "status": "Durum",
         "updated": "Güncellendi",
         "cpu": "İşlemci",
         "memory": "Bellek",
-        "disk": "Disk",
-        "network": "NET"
+        "disk": "Depolama",
+        "network": "NET",
+        "temp": "Temp",
+        "load": "Load",
+        "gpu": "GPU",
+        "uptime": "Uptime",
+        "services": "Services",
+        "updates": "Updates",
+        "battery": "Battery",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Uygulamalar",
-        "synced": "Synced",
-        "outOfSync": "Out Of Sync",
+        "synced": "Senkron",
+        "outOfSync": "Senkron Değil",
         "healthy": "Sağlıklı",
-        "degraded": "Degraded",
-        "progressing": "Progressing",
+        "degraded": "Sorunlu",
+        "progressing": "Uygulanıyor",
         "missing": "Eksik",
         "suspended": "Askıya Alındı"
     },
@@ -1039,22 +1169,22 @@
         "loading": "Yükleniyor"
     },
     "gitlab": {
-        "groups": "Groups",
-        "issues": "Issues",
-        "merges": "Merge Requests",
-        "projects": "Projects"
+        "groups": "Gruplar",
+        "issues": "Sorunlar",
+        "merges": "Birleştirme İstekleri",
+        "projects": "Projeler"
     },
     "apcups": {
         "status": "Durum",
-        "load": "Load",
-        "bcharge": "Battery Charge",
+        "load": "Yük",
+        "bcharge": "Pil Yüzdesi",
         "timeleft": "Kalan zaman"
     },
     "karakeep": {
         "bookmarks": "Yer imleri",
         "favorites": "Gözdeler",
-        "archived": "Archived",
-        "highlights": "Highlights",
+        "archived": "Arşivlenen",
+        "highlights": "Öne Çıkanlar",
         "lists": "Listeler",
         "tags": "Etiketler"
     },
@@ -1070,14 +1200,14 @@
         "sharedFiles": "Dosyalar"
     },
     "jellystat": {
-        "songs": "Şarkılar",
-        "movies": "Filmler",
-        "episodes": "Bölümler",
+        "songs": "Şarkı",
+        "movies": "Film",
+        "episodes": "Bölüm",
         "other": "Diğer"
     },
     "checkmk": {
-        "serviceErrors": "Service issues",
-        "hostErrors": "Host issues"
+        "serviceErrors": "Hizmet Sorunları",
+        "hostErrors": "Sunucu Sorunları"
     },
     "komodo": {
         "total": "Toplam",
@@ -1087,8 +1217,8 @@
         "unhealthy": "Sağlıksız",
         "unknown": "Bilinmeyen",
         "servers": "Sunucular",
-        "stacks": "Stacks",
-        "containers": "Containers"
+        "stacks": "Yığınlar",
+        "containers": "Konteynerler"
     },
     "filebrowser": {
         "available": "Uygun",
@@ -1106,11 +1236,11 @@
         "STARTED": "Başladı",
         "STOPPED": "Durdu",
         "NEW_ARRAY": "Yeni dizi",
-        "RECON_DISK": "Reconstructing Disk",
+        "RECON_DISK": "Disk Yeniden Oluşturuluyor",
         "DISABLE_DISK": "Disk devre dışı",
         "SWAP_DSBL": "Swap devre dışı",
-        "INVALID_EXPANSION": "Invalid Expansion",
-        "PARITY_NOT_BIGGEST": "Parity Not Biggest",
+        "INVALID_EXPANSION": "Geçersiz Genişletme",
+        "PARITY_NOT_BIGGEST": "Parity En Büyük Disk Değil",
         "TOO_MANY_MISSING_DISKS": "Çok fazla disk eksik",
         "NEW_DISK_TOO_SMALL": "Yeni disk çok küçük",
         "NO_DATA_DISKS": "Veri diski yok",
@@ -1125,16 +1255,57 @@
         "poolFree": "{{pool}} boş"
     },
     "backrest": {
-        "num_plans": "Plans",
-        "num_success_30": "Successes",
-        "num_failure_30": "Failures",
-        "num_success_latest": "Succeeding",
-        "num_failure_latest": "Failing",
-        "bytes_added_30": "Bytes Added"
+        "num_plans": "Planlar",
+        "num_success_30": "Başarılılar",
+        "num_failure_30": "Başarısızlıklar",
+        "num_success_latest": "Başarılı",
+        "num_failure_latest": "Başarısız",
+        "bytes_added_30": "Eklenen Veri"
     },
     "yourspotify": {
-        "songs": "Songs",
-        "time": "Time",
-        "artists": "Artists"
+        "songs": "Şarkılar",
+        "time": "Zaman",
+        "artists": "Sanatçılar"
+    },
+    "arcane": {
+        "containers": "Konteynerler",
+        "images": "İmajlar",
+        "image_updates": "İmaj Güncellemeleri",
+        "images_unused": "Kullanılmayan İmajlar",
+        "environment_required": "Ortam Kimliği Gerekli"
+    },
+    "dockhand": {
+        "running": "Çalışan",
+        "stopped": "Durdurulan",
+        "cpu": "İşlemci",
+        "memory": "Bellek",
+        "images": "İmajlar",
+        "volumes": "Birimler",
+        "events_today": "Bugünkü Olaylar",
+        "pending_updates": "Bekleyen Güncellemeler",
+        "stacks": "Yığınlar",
+        "paused": "Duraklatılan",
+        "total": "Toplam",
+        "environment_not_found": "Ortam Bulunamadı"
+    },
+    "sparkyfitness": {
+        "eaten": "Eaten",
+        "burned": "Burned",
+        "remaining": "Remaining",
+        "steps": "Steps"
+    },
+    "syncthing": {
+        "connected": "Connected",
+        "synced": "Synced",
+        "errors": "Errors",
+        "storage": "Storage"
+    },
+    "sportarr": {
+        "wanted": "Wanted",
+        "queued": "Queued",
+        "leagues": "Leagues"
+    },
+    "feed": {
+        "noItems": "No items"
     }
 }

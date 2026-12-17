@@ -2,7 +2,7 @@ import cache from "memory-cache";
 
 import getServiceWidget from "utils/config/service-helpers";
 import createLogger from "utils/logger";
-import { asJson, formatApiCall } from "utils/proxy/api-helpers";
+import { asJson, formatApiCall, parseVersionForUrl } from "utils/proxy/api-helpers";
 import { httpProxy } from "utils/proxy/http";
 import widgets from "widgets/widgets";
 
@@ -22,19 +22,10 @@ async function login(loginUrl) {
 
   const json = asJson(data);
   if (json?.success !== true) {
-    // from page 16: https://global.download.synology.com/download/Document/Software/DeveloperGuide/Os/DSM/All/enu/DSM_Login_Web_API_Guide_enu.pdf
-    /*
-      Code Description
-      400  No such account or incorrect password
-      401  Account disabled
-      402  Permission denied
-      403  2-step verification code required
-      404  Failed to authenticate 2-step verification code
-    */
-    let message = "Authentication failed.";
-    if (json?.error?.code >= 403) message += " 2FA enabled.";
-    logger.warn("Unable to login.  Code: %d", json?.error?.code);
-    return [401, "application/json", JSON.stringify({ code: json?.error?.code, message })];
+    const code = json?.error?.code;
+    logger.warn("Unable to login.  Code: %d", code);
+    const message = "Authentication failed, check the DSM logs for details.";
+    return [401, "application/json", JSON.stringify({ code, message })];
   }
 
   return [status, contentType, data];
@@ -48,7 +39,7 @@ async function getApiInfo(serviceWidget, apiName, serviceName) {
   }
 
   const infoUrl = formatApiCall(INFO_ENDPOINT, serviceWidget);
-  // eslint-disable-next-line no-unused-vars
+
   const [status, contentType, data] = await httpProxy(infoUrl);
 
   if (status === 200) {
@@ -56,7 +47,7 @@ async function getApiInfo(serviceWidget, apiName, serviceName) {
       const json = asJson(data);
       if (json?.data?.[apiName]) {
         cgiPath = json.data[apiName].path;
-        maxVersion = json.data[apiName].maxVersion;
+        maxVersion = parseVersionForUrl(json.data[apiName].maxVersion);
         logger.debug(
           `Detected ${serviceWidget.type}: apiName '${apiName}', cgiPath '${cgiPath}', and maxVersion ${maxVersion}`,
         );
@@ -74,10 +65,15 @@ async function getApiInfo(serviceWidget, apiName, serviceName) {
 async function handleUnsuccessfulResponse(serviceWidget, url, serviceName) {
   logger.debug(`Attempting login to ${serviceWidget.type}`);
 
-  // eslint-disable-next-line no-unused-vars
   const [apiPath, maxVersion] = await getApiInfo(serviceWidget, AUTH_API_NAME, serviceName);
 
-  const authArgs = { path: apiPath ?? "entry.cgi", maxVersion: maxVersion ?? 7, ...serviceWidget };
+  const authArgs = {
+    path: apiPath ?? "entry.cgi",
+    maxVersion: maxVersion ?? 7,
+    ...serviceWidget,
+    username: encodeURIComponent(serviceWidget.username ?? ""),
+    password: encodeURIComponent(serviceWidget.password ?? ""),
+  };
   const loginUrl = formatApiCall(AUTH_ENDPOINT, authArgs);
 
   const [status, contentType, data] = await login(loginUrl);
@@ -138,6 +134,9 @@ export default async function synologyProxyHandler(req, res) {
   }
 
   const serviceWidget = await getServiceWidget(group, service, index);
+  if (!serviceWidget) {
+    return res.status(400).json({ error: "Invalid proxy service type" });
+  }
   const widget = widgets?.[serviceWidget.type];
   const mapping = widget?.mappings?.[endpoint];
   if (!widget.api || !mapping) {
@@ -156,16 +155,17 @@ export default async function synologyProxyHandler(req, res) {
     maxVersion,
     ...serviceWidget,
   });
-  let [status, contentType, data] = await httpProxy(url);
+  let [status, , data] = await httpProxy(url);
   if (status !== 200) {
     logger.debug("Error %d calling url %s", status, url);
-    return res.status(status, data);
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.status(status).send(data);
   }
 
   let json = asJson(data);
   if (json?.success !== true) {
     logger.debug(`Attempting login to ${serviceWidget.type}`);
-    [status, contentType, data] = await handleUnsuccessfulResponse(serviceWidget, url, service);
+    [status, , data] = await handleUnsuccessfulResponse(serviceWidget, url, service);
     json = asJson(data);
   }
 
@@ -173,6 +173,6 @@ export default async function synologyProxyHandler(req, res) {
     data = toError(url, json);
     status = 500;
   }
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", "application/json");
   return res.status(status).send(data);
 }
