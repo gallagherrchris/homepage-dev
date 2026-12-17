@@ -1,6 +1,7 @@
 import jellyfinProxyHandler from "./proxy";
 
 const widget = {
+  providerOverrides: ["key"],
   api: "{url}/{endpoint}",
   proxyHandler: jellyfinProxyHandler,
   mappings: {

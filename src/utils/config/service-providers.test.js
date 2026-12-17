@@ -197,6 +197,7 @@ describe("actual widget registry compatibility", () => {
   const expectedOverrides = {
     emby: ["key"],
     homeassistant: ["key"],
+    jellyfin: ["key"],
     lidarr: ["key"],
     nextcloud: ["username", "password", "key"],
     nzbget: ["username", "password"],
